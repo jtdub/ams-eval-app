@@ -33,6 +33,12 @@
 		E00000010000000000000024 /* MedicationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000024 /* MedicationsView.swift */; };
 		E00000010000000000000025 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000025 /* SettingsView.swift */; };
 		E00000010000000000000026 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000026 /* Assets.xcassets */; };
+		E00000010000000000000027 /* EditEvaluationSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000028 /* EditEvaluationSheet.swift */; };
+		E00000010000000000000028 /* EvaluationStepViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000029 /* EvaluationStepViews.swift */; };
+		E00000010000000000000030 /* LakeLouiseScoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000030 /* LakeLouiseScoreTests.swift */; };
+		E00000010000000000000031 /* VitalsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000031 /* VitalsTests.swift */; };
+		E00000010000000000000032 /* LocationDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000032 /* LocationDataTests.swift */; };
+		E00000010000000000000033 /* EvaluationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000033 /* EvaluationTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -63,7 +69,14 @@
 		E00000020000000000000025 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		E00000020000000000000026 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E00000020000000000000027 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		E00000020000000000000028 /* EditEvaluationSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditEvaluationSheet.swift; sourceTree = "<group>"; };
+		E00000020000000000000029 /* EvaluationStepViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvaluationStepViews.swift; sourceTree = "<group>"; };
 		E00000030000000000000001 /* AMSEval.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AMSEval.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E00000030000000000000002 /* AMSEvalTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AMSEvalTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E00000020000000000000030 /* LakeLouiseScoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LakeLouiseScoreTests.swift; sourceTree = "<group>"; };
+		E00000020000000000000031 /* VitalsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VitalsTests.swift; sourceTree = "<group>"; };
+		E00000020000000000000032 /* LocationDataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationDataTests.swift; sourceTree = "<group>"; };
+		E00000020000000000000033 /* EvaluationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvaluationTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -74,13 +87,39 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E00000040000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXContainerItemProxy section */
+		E0000000B000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E00000090000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E00000060000000000000001;
+			remoteInfo = AMSEval;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXTargetDependency section */
+		E0000000C000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E00000060000000000000001 /* AMSEval */;
+			targetProxy = E0000000B000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXGroup section */
 		E00000050000000000000001 = {
 			isa = PBXGroup;
 			children = (
 				E00000050000000000000002 /* AMSEval */,
+				E00000050000000000000016 /* AMSEvalTests */,
 				E00000050000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -103,8 +142,20 @@
 			isa = PBXGroup;
 			children = (
 				E00000030000000000000001 /* AMSEval.app */,
+				E00000030000000000000002 /* AMSEvalTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		E00000050000000000000016 /* AMSEvalTests */ = {
+			isa = PBXGroup;
+			children = (
+				E00000020000000000000030 /* LakeLouiseScoreTests.swift */,
+				E00000020000000000000031 /* VitalsTests.swift */,
+				E00000020000000000000032 /* LocationDataTests.swift */,
+				E00000020000000000000033 /* EvaluationTests.swift */,
+			);
+			path = AMSEvalTests;
 			sourceTree = "<group>";
 		};
 		E00000050000000000000004 /* App */ = {
@@ -159,6 +210,7 @@
 				E00000020000000000000014 /* EvaluationDetailView.swift */,
 				E00000020000000000000015 /* NewEvaluationFlow.swift */,
 				E00000020000000000000016 /* QuickEvalView.swift */,
+				E00000020000000000000028 /* EditEvaluationSheet.swift */,
 			);
 			path = Evaluation;
 			sourceTree = "<group>";
@@ -189,6 +241,7 @@
 			isa = PBXGroup;
 			children = (
 				E00000020000000000000017 /* AMSSeverityBadge.swift */,
+				E00000020000000000000029 /* EvaluationStepViews.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -235,6 +288,23 @@
 			productReference = E00000030000000000000001 /* AMSEval.app */;
 			productType = "com.apple.product-type.application";
 		};
+		E00000060000000000000002 /* AMSEvalTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E00000080000000000000003 /* Build configuration list for PBXNativeTarget "AMSEvalTests" */;
+			buildPhases = (
+				E00000070000000000000003 /* Sources */,
+				E00000040000000000000002 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E0000000C000000000000001 /* PBXTargetDependency */,
+			);
+			name = AMSEvalTests;
+			productName = AMSEvalTests;
+			productReference = E00000030000000000000002 /* AMSEvalTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -247,6 +317,10 @@
 				TargetAttributes = {
 					E00000060000000000000001 = {
 						CreatedOnToolsVersion = 15.0;
+					};
+					E00000060000000000000002 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = E00000060000000000000001;
 					};
 				};
 			};
@@ -264,6 +338,7 @@
 			projectRoot = "";
 			targets = (
 				E00000060000000000000001 /* AMSEval */,
+				E00000060000000000000002 /* AMSEvalTests */,
 			);
 		};
 /* End PBXProject section */
@@ -309,6 +384,19 @@
 				E00000010000000000000023 /* WhenToDescendView.swift in Sources */,
 				E00000010000000000000024 /* MedicationsView.swift in Sources */,
 				E00000010000000000000025 /* SettingsView.swift in Sources */,
+				E00000010000000000000027 /* EditEvaluationSheet.swift in Sources */,
+				E00000010000000000000028 /* EvaluationStepViews.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E00000070000000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E00000010000000000000030 /* LakeLouiseScoreTests.swift in Sources */,
+				E00000010000000000000031 /* VitalsTests.swift in Sources */,
+				E00000010000000000000032 /* LocationDataTests.swift in Sources */,
+				E00000010000000000000033 /* EvaluationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -496,6 +584,42 @@
 			};
 			name = Release;
 		};
+		E0000000A000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.amsevalapp.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AMSEval.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AMSEval";
+			};
+			name = Debug;
+		};
+		E0000000A000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.amsevalapp.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AMSEval.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AMSEval";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -513,6 +637,15 @@
 			buildConfigurations = (
 				E0000000A000000000000001 /* Debug */,
 				E0000000A000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E00000080000000000000003 /* Build configuration list for PBXNativeTarget "AMSEvalTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E0000000A000000000000005 /* Debug */,
+				E0000000A000000000000006 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

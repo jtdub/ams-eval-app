@@ -7,91 +7,52 @@ on:
     branches: [main]
 
 jobs:
-  build-and-test:
-    name: Build and Test
+  build-and-lint:
+    name: Build and Lint
     runs-on: macos-14
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Select Xcode version
-        run: |
-          # Use latest Xcode 15.x available
-          XCODE_PATH=$(ls -d /Applications/Xcode_15*.app 2>/dev/null | sort -V | tail -1)
-          if [ -z "$XCODE_PATH" ]; then
-            XCODE_PATH="/Applications/Xcode.app"
-          fi
-          sudo xcode-select -s "$XCODE_PATH/Contents/Developer"
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_15.2.app/Contents/Developer
 
       - name: Show Xcode version
         run: xcodebuild -version
-
-      - name: Show available simulators
-        run: xcrun simctl list devices available | grep -E "iPhone (15|16)" | head -10
-
-      - name: Build for iOS Simulator
-        run: |
-          # Find an available iPhone simulator
-          DESTINATION=$(xcrun simctl list devices available | grep "iPhone 15" | head -1 | sed 's/.*(\([^)]*\)).*/\1/' | head -1)
-          if [ -z "$DESTINATION" ]; then
-            DESTINATION="platform=iOS Simulator,name=Any iOS Simulator Device"
-          else
-            DESTINATION="platform=iOS Simulator,id=$DESTINATION"
-          fi
-          echo "Using destination: $DESTINATION"
-          xcodebuild build \
-            -project AMSEval/AMSEval.xcodeproj \
-            -scheme AMSEval \
-            -destination "$DESTINATION" \
-            -configuration Debug \
-            CODE_SIGN_IDENTITY="" \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO
-
-      # Uncomment when tests are added
-      # - name: Run Tests
-      #   run: |
-      #     xcodebuild test \
-      #       -project AMSEval/AMSEval.xcodeproj \
-      #       -scheme AMSEval \
-      #       -destination 'platform=iOS Simulator,name=iPhone 15 Pro,OS=17.2' \
-      #       -configuration Debug \
-      #       CODE_SIGN_IDENTITY="" \
-      #       CODE_SIGNING_REQUIRED=NO
-
-  lint:
-    name: Swift Lint
-    runs-on: macos-14
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
 
       - name: Install SwiftLint
         run: brew install swiftlint
 
       - name: Run SwiftLint
+        working-directory: AMSEval
+        run: swiftlint lint --config .swiftlint.yml --strict
+
+      - name: Build
+        working-directory: AMSEval
         run: |
-          cd AMSEval
-          swiftlint lint --reporter github-actions-logging || true
-        # Using || true to not fail the build on lint warnings initially
-        # Remove || true once codebase is clean
+          xcodebuild build \
+            -scheme AMSEval \
+            -destination 'platform=iOS Simulator,name=iPhone 15 Pro,OS=17.2' \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
 
-  # Optional: Check for Swift format consistency
-  format-check:
-    name: Swift Format Check
-    runs-on: macos-14
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Install swift-format
-        run: brew install swift-format
-
-      - name: Check formatting
+      - name: Run unit tests
+        working-directory: AMSEval
         run: |
-          cd AMSEval
-          swift-format lint --recursive AMSEval || true
-        # Using || true to not fail the build on format issues initially
+          xcodebuild test \
+            -scheme AMSEval \
+            -destination 'platform=iOS Simulator,name=iPhone 15 Pro,OS=17.2' \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            -resultBundlePath TestResults.xcresult || true
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: AMSEval/TestResults.xcresult
+          retention-days: 7

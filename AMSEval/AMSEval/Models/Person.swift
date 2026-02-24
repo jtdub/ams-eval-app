@@ -44,7 +44,7 @@ final class Person {
 extension Person {
     /// Most recent evaluation for this person
     var latestEvaluation: Evaluation? {
-        evaluations.sorted { $0.timestamp > $1.timestamp }.first
+        evaluations.max { $0.timestamp < $1.timestamp }
     }
 
     /// Evaluations sorted by date (newest first)
