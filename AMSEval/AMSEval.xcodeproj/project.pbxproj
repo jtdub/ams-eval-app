@@ -1,0 +1,523 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		E00000010000000000000001 /* AMSEvalApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000001 /* AMSEvalApp.swift */; };
+		E00000010000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000002 /* ContentView.swift */; };
+		E00000010000000000000003 /* Person.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000003 /* Person.swift */; };
+		E00000010000000000000004 /* Evaluation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000004 /* Evaluation.swift */; };
+		E00000010000000000000005 /* LakeLouiseScore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000005 /* LakeLouiseScore.swift */; };
+		E00000010000000000000006 /* Vitals.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000006 /* Vitals.swift */; };
+		E00000010000000000000007 /* LocationData.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000007 /* LocationData.swift */; };
+		E00000010000000000000008 /* PeopleListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000008 /* PeopleListView.swift */; };
+		E00000010000000000000009 /* PersonRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000009 /* PersonRowView.swift */; };
+		E00000010000000000000010 /* PersonDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000010 /* PersonDetailView.swift */; };
+		E00000010000000000000011 /* AddPersonSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000011 /* AddPersonSheet.swift */; };
+		E00000010000000000000012 /* EditPersonSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000012 /* EditPersonSheet.swift */; };
+		E00000010000000000000013 /* EvaluationRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000013 /* EvaluationRowView.swift */; };
+		E00000010000000000000014 /* EvaluationDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000014 /* EvaluationDetailView.swift */; };
+		E00000010000000000000015 /* NewEvaluationFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000015 /* NewEvaluationFlow.swift */; };
+		E00000010000000000000016 /* QuickEvalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000016 /* QuickEvalView.swift */; };
+		E00000010000000000000017 /* AMSSeverityBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000017 /* AMSSeverityBadge.swift */; };
+		E00000010000000000000018 /* ReferenceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000018 /* ReferenceView.swift */; };
+		E00000010000000000000019 /* WhatIsAMSView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000019 /* WhatIsAMSView.swift */; };
+		E00000010000000000000020 /* LLSGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000020 /* LLSGuideView.swift */; };
+		E00000010000000000000021 /* SpO2GuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000021 /* SpO2GuideView.swift */; };
+		E00000010000000000000022 /* TreatmentGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000022 /* TreatmentGuideView.swift */; };
+		E00000010000000000000023 /* WhenToDescendView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000023 /* WhenToDescendView.swift */; };
+		E00000010000000000000024 /* MedicationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000024 /* MedicationsView.swift */; };
+		E00000010000000000000025 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000025 /* SettingsView.swift */; };
+		E00000010000000000000026 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000026 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		E00000020000000000000001 /* AMSEvalApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AMSEvalApp.swift; sourceTree = "<group>"; };
+		E00000020000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		E00000020000000000000003 /* Person.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Person.swift; sourceTree = "<group>"; };
+		E00000020000000000000004 /* Evaluation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Evaluation.swift; sourceTree = "<group>"; };
+		E00000020000000000000005 /* LakeLouiseScore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LakeLouiseScore.swift; sourceTree = "<group>"; };
+		E00000020000000000000006 /* Vitals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vitals.swift; sourceTree = "<group>"; };
+		E00000020000000000000007 /* LocationData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationData.swift; sourceTree = "<group>"; };
+		E00000020000000000000008 /* PeopleListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeopleListView.swift; sourceTree = "<group>"; };
+		E00000020000000000000009 /* PersonRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonRowView.swift; sourceTree = "<group>"; };
+		E00000020000000000000010 /* PersonDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonDetailView.swift; sourceTree = "<group>"; };
+		E00000020000000000000011 /* AddPersonSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddPersonSheet.swift; sourceTree = "<group>"; };
+		E00000020000000000000012 /* EditPersonSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditPersonSheet.swift; sourceTree = "<group>"; };
+		E00000020000000000000013 /* EvaluationRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvaluationRowView.swift; sourceTree = "<group>"; };
+		E00000020000000000000014 /* EvaluationDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvaluationDetailView.swift; sourceTree = "<group>"; };
+		E00000020000000000000015 /* NewEvaluationFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewEvaluationFlow.swift; sourceTree = "<group>"; };
+		E00000020000000000000016 /* QuickEvalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickEvalView.swift; sourceTree = "<group>"; };
+		E00000020000000000000017 /* AMSSeverityBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AMSSeverityBadge.swift; sourceTree = "<group>"; };
+		E00000020000000000000018 /* ReferenceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReferenceView.swift; sourceTree = "<group>"; };
+		E00000020000000000000019 /* WhatIsAMSView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIsAMSView.swift; sourceTree = "<group>"; };
+		E00000020000000000000020 /* LLSGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLSGuideView.swift; sourceTree = "<group>"; };
+		E00000020000000000000021 /* SpO2GuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpO2GuideView.swift; sourceTree = "<group>"; };
+		E00000020000000000000022 /* TreatmentGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreatmentGuideView.swift; sourceTree = "<group>"; };
+		E00000020000000000000023 /* WhenToDescendView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhenToDescendView.swift; sourceTree = "<group>"; };
+		E00000020000000000000024 /* MedicationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationsView.swift; sourceTree = "<group>"; };
+		E00000020000000000000025 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		E00000020000000000000026 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E00000020000000000000027 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		E00000030000000000000001 /* AMSEval.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AMSEval.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E00000040000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		E00000050000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				E00000050000000000000002 /* AMSEval */,
+				E00000050000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E00000050000000000000002 /* AMSEval */ = {
+			isa = PBXGroup;
+			children = (
+				E00000050000000000000004 /* App */,
+				E00000050000000000000005 /* Models */,
+				E00000050000000000000006 /* Views */,
+				E00000050000000000000013 /* Services */,
+				E00000050000000000000014 /* Utilities */,
+				E00000050000000000000015 /* Resources */,
+				E00000020000000000000027 /* Info.plist */,
+			);
+			path = AMSEval;
+			sourceTree = "<group>";
+		};
+		E00000050000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E00000030000000000000001 /* AMSEval.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E00000050000000000000004 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				E00000020000000000000001 /* AMSEvalApp.swift */,
+				E00000020000000000000002 /* ContentView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		E00000050000000000000005 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				E00000020000000000000003 /* Person.swift */,
+				E00000020000000000000004 /* Evaluation.swift */,
+				E00000020000000000000005 /* LakeLouiseScore.swift */,
+				E00000020000000000000006 /* Vitals.swift */,
+				E00000020000000000000007 /* LocationData.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		E00000050000000000000006 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				E00000050000000000000007 /* People */,
+				E00000050000000000000008 /* Evaluation */,
+				E00000050000000000000009 /* Reference */,
+				E00000050000000000000010 /* Settings */,
+				E00000050000000000000011 /* Components */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		E00000050000000000000007 /* People */ = {
+			isa = PBXGroup;
+			children = (
+				E00000020000000000000008 /* PeopleListView.swift */,
+				E00000020000000000000009 /* PersonRowView.swift */,
+				E00000020000000000000010 /* PersonDetailView.swift */,
+				E00000020000000000000011 /* AddPersonSheet.swift */,
+				E00000020000000000000012 /* EditPersonSheet.swift */,
+			);
+			path = People;
+			sourceTree = "<group>";
+		};
+		E00000050000000000000008 /* Evaluation */ = {
+			isa = PBXGroup;
+			children = (
+				E00000020000000000000013 /* EvaluationRowView.swift */,
+				E00000020000000000000014 /* EvaluationDetailView.swift */,
+				E00000020000000000000015 /* NewEvaluationFlow.swift */,
+				E00000020000000000000016 /* QuickEvalView.swift */,
+			);
+			path = Evaluation;
+			sourceTree = "<group>";
+		};
+		E00000050000000000000009 /* Reference */ = {
+			isa = PBXGroup;
+			children = (
+				E00000020000000000000018 /* ReferenceView.swift */,
+				E00000020000000000000019 /* WhatIsAMSView.swift */,
+				E00000020000000000000020 /* LLSGuideView.swift */,
+				E00000020000000000000021 /* SpO2GuideView.swift */,
+				E00000020000000000000022 /* TreatmentGuideView.swift */,
+				E00000020000000000000023 /* WhenToDescendView.swift */,
+				E00000020000000000000024 /* MedicationsView.swift */,
+			);
+			path = Reference;
+			sourceTree = "<group>";
+		};
+		E00000050000000000000010 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				E00000020000000000000025 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		E00000050000000000000011 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				E00000020000000000000017 /* AMSSeverityBadge.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		E00000050000000000000013 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		E00000050000000000000014 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		E00000050000000000000015 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				E00000020000000000000026 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E00000060000000000000001 /* AMSEval */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E00000080000000000000001 /* Build configuration list for PBXNativeTarget "AMSEval" */;
+			buildPhases = (
+				E00000070000000000000001 /* Sources */,
+				E00000040000000000000001 /* Frameworks */,
+				E00000070000000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AMSEval;
+			productName = AMSEval;
+			productReference = E00000030000000000000001 /* AMSEval.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E00000090000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					E00000060000000000000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = E00000080000000000000002 /* Build configuration list for PBXProject "AMSEval" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = E00000050000000000000001;
+			productRefGroup = E00000050000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E00000060000000000000001 /* AMSEval */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E00000070000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E00000010000000000000026 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E00000070000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E00000010000000000000001 /* AMSEvalApp.swift in Sources */,
+				E00000010000000000000002 /* ContentView.swift in Sources */,
+				E00000010000000000000003 /* Person.swift in Sources */,
+				E00000010000000000000004 /* Evaluation.swift in Sources */,
+				E00000010000000000000005 /* LakeLouiseScore.swift in Sources */,
+				E00000010000000000000006 /* Vitals.swift in Sources */,
+				E00000010000000000000007 /* LocationData.swift in Sources */,
+				E00000010000000000000008 /* PeopleListView.swift in Sources */,
+				E00000010000000000000009 /* PersonRowView.swift in Sources */,
+				E00000010000000000000010 /* PersonDetailView.swift in Sources */,
+				E00000010000000000000011 /* AddPersonSheet.swift in Sources */,
+				E00000010000000000000012 /* EditPersonSheet.swift in Sources */,
+				E00000010000000000000013 /* EvaluationRowView.swift in Sources */,
+				E00000010000000000000014 /* EvaluationDetailView.swift in Sources */,
+				E00000010000000000000015 /* NewEvaluationFlow.swift in Sources */,
+				E00000010000000000000016 /* QuickEvalView.swift in Sources */,
+				E00000010000000000000017 /* AMSSeverityBadge.swift in Sources */,
+				E00000010000000000000018 /* ReferenceView.swift in Sources */,
+				E00000010000000000000019 /* WhatIsAMSView.swift in Sources */,
+				E00000010000000000000020 /* LLSGuideView.swift in Sources */,
+				E00000010000000000000021 /* SpO2GuideView.swift in Sources */,
+				E00000010000000000000022 /* TreatmentGuideView.swift in Sources */,
+				E00000010000000000000023 /* WhenToDescendView.swift in Sources */,
+				E00000010000000000000024 /* MedicationsView.swift in Sources */,
+				E00000010000000000000025 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		E0000000A000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		E0000000A000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E0000000A000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AMSEval/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "AMS Eval";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.amsevalapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E0000000A000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AMSEval/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "AMS Eval";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.amsevalapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		E00000080000000000000001 /* Build configuration list for PBXNativeTarget "AMSEval" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E0000000A000000000000003 /* Debug */,
+				E0000000A000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E00000080000000000000002 /* Build configuration list for PBXProject "AMSEval" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E0000000A000000000000001 /* Debug */,
+				E0000000A000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E00000090000000000000001 /* Project object */;
+}

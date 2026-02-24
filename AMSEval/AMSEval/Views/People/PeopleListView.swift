@@ -1,0 +1,83 @@
+import SwiftUI
+import SwiftData
+
+/// List of all people being monitored
+struct PeopleListView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Query(sort: \Person.name) private var people: [Person]
+    @State private var searchText = ""
+    @State private var showingAddPerson = false
+
+    var filteredPeople: [Person] {
+        if searchText.isEmpty {
+            return people
+        }
+        return people.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
+    }
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if people.isEmpty {
+                    emptyState
+                } else {
+                    peopleList
+                }
+            }
+            .navigationTitle("People")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        showingAddPerson = true
+                    } label: {
+                        Image(systemName: "plus")
+                    }
+                    .accessibilityLabel("Add person")
+                }
+            }
+            .searchable(text: $searchText, prompt: "Search people")
+            .sheet(isPresented: $showingAddPerson) {
+                AddPersonSheet()
+            }
+        }
+    }
+
+    private var emptyState: some View {
+        ContentUnavailableView {
+            Label("No People", systemImage: "person.2")
+        } description: {
+            Text("Add someone to start monitoring for AMS.")
+        } actions: {
+            Button("Add Person") {
+                showingAddPerson = true
+            }
+            .buttonStyle(.borderedProminent)
+        }
+    }
+
+    private var peopleList: some View {
+        List {
+            ForEach(filteredPeople) { person in
+                NavigationLink(value: person) {
+                    PersonRowView(person: person)
+                }
+            }
+            .onDelete(perform: deletePeople)
+        }
+        .navigationDestination(for: Person.self) { person in
+            PersonDetailView(person: person)
+        }
+    }
+
+    private func deletePeople(at offsets: IndexSet) {
+        for index in offsets {
+            let person = filteredPeople[index]
+            modelContext.delete(person)
+        }
+    }
+}
+
+#Preview {
+    PeopleListView()
+        .modelContainer(for: [Person.self, Evaluation.self], inMemory: true)
+}
