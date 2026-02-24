@@ -2,6 +2,7 @@ import SwiftUI
 import PDFKit
 
 /// View for previewing and exporting PDF reports
+@MainActor
 struct PDFExportView: View {
     let person: Person
     @Environment(\.dismiss) private var dismiss
