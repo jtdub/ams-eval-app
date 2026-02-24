@@ -2,9 +2,8 @@ import Foundation
 import CoreLocation
 
 /// Manager that combines GPS and barometric altitude for hybrid detection
-@MainActor
 @Observable
-final class AltitudeManager {
+final class AltitudeManager: @unchecked Sendable {
     // MARK: - Services
 
     let locationService: LocationService

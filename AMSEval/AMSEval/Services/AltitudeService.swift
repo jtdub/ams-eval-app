@@ -2,9 +2,8 @@ import Foundation
 import CoreMotion
 
 /// Service class using CoreMotion CMAltimeter for barometric altitude
-@MainActor
 @Observable
-final class AltitudeService {
+final class AltitudeService: @unchecked Sendable {
     // MARK: - Published Properties
 
     /// Current barometric pressure in hectopascals (hPa)

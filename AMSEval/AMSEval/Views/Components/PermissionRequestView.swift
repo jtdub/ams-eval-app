@@ -190,6 +190,7 @@ struct PermissionDeniedView: View {
 // MARK: - Helper Functions
 
 /// Open the app's settings page
+@MainActor
 func openAppSettings() {
     if let url = URL(string: UIApplication.openSettingsURLString) {
         UIApplication.shared.open(url)

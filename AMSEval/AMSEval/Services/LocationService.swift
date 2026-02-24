@@ -2,9 +2,8 @@ import Foundation
 import CoreLocation
 
 /// Service class wrapping CoreLocation for GPS functionality
-@MainActor
 @Observable
-final class LocationService: NSObject {
+final class LocationService: NSObject, @unchecked Sendable {
     // MARK: - Published Properties
 
     /// Current location from GPS
