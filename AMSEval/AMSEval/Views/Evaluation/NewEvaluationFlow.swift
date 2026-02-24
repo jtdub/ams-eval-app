@@ -7,6 +7,14 @@ struct NewEvaluationFlow: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
+    // Altitude manager for location detection
+    @State private var altitudeManager = AltitudeManager()
+
+    // Location data being collected
+    @State private var locationName = ""
+    @State private var manualAltitude = ""
+    @State private var useManualAltitude = false
+
     // Evaluation data being collected
     @State private var headache = 0
     @State private var gastrointestinal = 0
@@ -18,7 +26,7 @@ struct NewEvaluationFlow: View {
 
     // Navigation state
     @State private var currentStep = 0
-    private let totalSteps = 6
+    private let totalSteps = 7
 
     /// Computed Lake Louise Score for preview
     private var previewScore: LakeLouiseScore {
@@ -39,27 +47,35 @@ struct NewEvaluationFlow: View {
 
                 // Step content
                 TabView(selection: $currentStep) {
-                    HeadacheStepView(score: $headache)
+                    LocationStepView(
+                        altitudeManager: altitudeManager,
+                        locationName: $locationName,
+                        manualAltitude: $manualAltitude,
+                        useManualAltitude: $useManualAltitude
+                    )
                         .tag(0)
 
-                    GIStepView(score: $gastrointestinal)
+                    HeadacheStepView(score: $headache)
                         .tag(1)
 
-                    FatigueStepView(score: $fatigue)
+                    GIStepView(score: $gastrointestinal)
                         .tag(2)
 
-                    DizzinessStepView(score: $dizziness)
+                    FatigueStepView(score: $fatigue)
                         .tag(3)
 
-                    VitalsStepView(spo2: $spo2, heartRate: $heartRate)
+                    DizzinessStepView(score: $dizziness)
                         .tag(4)
+
+                    VitalsStepView(spo2: $spo2, heartRate: $heartRate)
+                        .tag(5)
 
                     ResultsStepView(
                         score: previewScore,
                         vitals: Vitals(spo2: spo2, heartRate: heartRate),
                         notes: $notes
                     )
-                        .tag(5)
+                        .tag(6)
                 }
                 .tabViewStyle(.page(indexDisplayMode: .never))
                 .animation(.easeInOut, value: currentStep)
@@ -126,15 +142,33 @@ struct NewEvaluationFlow: View {
 
         let vitals = Vitals(spo2: spo2, heartRate: heartRate)
 
+        // Build location data
+        var location: LocationData?
+        if useManualAltitude, let altitude = Double(manualAltitude) {
+            location = LocationData(
+                altitude: altitude,
+                altitudeSource: .manual,
+                locationName: locationName.isEmpty ? nil : locationName
+            )
+        } else if altitudeManager.hasAltitude {
+            var locationData = altitudeManager.currentLocationData
+            locationData.locationName = locationName.isEmpty ? nil : locationName
+            location = locationData
+        } else if !locationName.isEmpty {
+            location = LocationData(locationName: locationName)
+        }
+
         let evaluation = Evaluation(
             person: person,
             timestamp: Date(),
+            location: location,
             vitals: vitals,
             lakeLouiseScore: lakeLouiseScore,
             notes: notes.isEmpty ? nil : notes
         )
 
         modelContext.insert(evaluation)
+        altitudeManager.stopDetection()
         dismiss()
     }
 }

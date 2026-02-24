@@ -39,6 +39,15 @@
 		E00000010000000000000031 /* VitalsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000031 /* VitalsTests.swift */; };
 		E00000010000000000000032 /* LocationDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000032 /* LocationDataTests.swift */; };
 		E00000010000000000000033 /* EvaluationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000033 /* EvaluationTests.swift */; };
+		E00000010000000000000034 /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000034 /* LocationService.swift */; };
+		E00000010000000000000035 /* AltitudeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000035 /* AltitudeService.swift */; };
+		E00000010000000000000036 /* AltitudeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000036 /* AltitudeManager.swift */; };
+		E00000010000000000000037 /* LocationStepView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000037 /* LocationStepView.swift */; };
+		E00000010000000000000038 /* PermissionRequestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000038 /* PermissionRequestView.swift */; };
+		E00000010000000000000039 /* AltitudeCalibrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000039 /* AltitudeCalibrationView.swift */; };
+		E00000010000000000000040 /* LocationServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000040 /* LocationServiceTests.swift */; };
+		E00000010000000000000041 /* AltitudeServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000041 /* AltitudeServiceTests.swift */; };
+		E00000010000000000000042 /* AltitudeManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000042 /* AltitudeManagerTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -77,6 +86,15 @@
 		E00000020000000000000031 /* VitalsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VitalsTests.swift; sourceTree = "<group>"; };
 		E00000020000000000000032 /* LocationDataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationDataTests.swift; sourceTree = "<group>"; };
 		E00000020000000000000033 /* EvaluationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvaluationTests.swift; sourceTree = "<group>"; };
+		E00000020000000000000034 /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
+		E00000020000000000000035 /* AltitudeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AltitudeService.swift; sourceTree = "<group>"; };
+		E00000020000000000000036 /* AltitudeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AltitudeManager.swift; sourceTree = "<group>"; };
+		E00000020000000000000037 /* LocationStepView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationStepView.swift; sourceTree = "<group>"; };
+		E00000020000000000000038 /* PermissionRequestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionRequestView.swift; sourceTree = "<group>"; };
+		E00000020000000000000039 /* AltitudeCalibrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AltitudeCalibrationView.swift; sourceTree = "<group>"; };
+		E00000020000000000000040 /* LocationServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationServiceTests.swift; sourceTree = "<group>"; };
+		E00000020000000000000041 /* AltitudeServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AltitudeServiceTests.swift; sourceTree = "<group>"; };
+		E00000020000000000000042 /* AltitudeManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AltitudeManagerTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -154,6 +172,9 @@
 				E00000020000000000000031 /* VitalsTests.swift */,
 				E00000020000000000000032 /* LocationDataTests.swift */,
 				E00000020000000000000033 /* EvaluationTests.swift */,
+				E00000020000000000000040 /* LocationServiceTests.swift */,
+				E00000020000000000000041 /* AltitudeServiceTests.swift */,
+				E00000020000000000000042 /* AltitudeManagerTests.swift */,
 			);
 			path = AMSEvalTests;
 			sourceTree = "<group>";
@@ -233,6 +254,7 @@
 			isa = PBXGroup;
 			children = (
 				E00000020000000000000025 /* SettingsView.swift */,
+				E00000020000000000000039 /* AltitudeCalibrationView.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -242,6 +264,8 @@
 			children = (
 				E00000020000000000000017 /* AMSSeverityBadge.swift */,
 				E00000020000000000000029 /* EvaluationStepViews.swift */,
+				E00000020000000000000037 /* LocationStepView.swift */,
+				E00000020000000000000038 /* PermissionRequestView.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -249,6 +273,9 @@
 		E00000050000000000000013 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				E00000020000000000000034 /* LocationService.swift */,
+				E00000020000000000000035 /* AltitudeService.swift */,
+				E00000020000000000000036 /* AltitudeManager.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -386,6 +413,12 @@
 				E00000010000000000000025 /* SettingsView.swift in Sources */,
 				E00000010000000000000027 /* EditEvaluationSheet.swift in Sources */,
 				E00000010000000000000028 /* EvaluationStepViews.swift in Sources */,
+				E00000010000000000000034 /* LocationService.swift in Sources */,
+				E00000010000000000000035 /* AltitudeService.swift in Sources */,
+				E00000010000000000000036 /* AltitudeManager.swift in Sources */,
+				E00000010000000000000037 /* LocationStepView.swift in Sources */,
+				E00000010000000000000038 /* PermissionRequestView.swift in Sources */,
+				E00000010000000000000039 /* AltitudeCalibrationView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -397,6 +430,9 @@
 				E00000010000000000000031 /* VitalsTests.swift in Sources */,
 				E00000010000000000000032 /* LocationDataTests.swift in Sources */,
 				E00000010000000000000033 /* EvaluationTests.swift in Sources */,
+				E00000010000000000000040 /* LocationServiceTests.swift in Sources */,
+				E00000010000000000000041 /* AltitudeServiceTests.swift in Sources */,
+				E00000010000000000000042 /* AltitudeManagerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
