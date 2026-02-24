@@ -48,9 +48,6 @@ struct LocationStepView: View {
                 await altitudeManager.startDetection()
             }
         }
-        .onDisappear {
-            altitudeManager.stopDetection()
-        }
         .alert("Location Permission Required", isPresented: $showingPermissionAlert) {
             Button("Open Settings") {
                 if let url = URL(string: UIApplication.openSettingsURLString) {
