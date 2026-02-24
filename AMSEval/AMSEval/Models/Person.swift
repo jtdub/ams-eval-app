@@ -5,23 +5,23 @@ import SwiftData
 @Model
 final class Person {
     /// Unique identifier
-    var id: UUID
+    var id: UUID = UUID()
 
     /// Person's name
-    var name: String
+    var name: String = ""
 
     /// Optional notes (allergies, medications, medical history, etc.)
     var notes: String?
 
     /// Date the person was added
-    var createdAt: Date
+    var createdAt: Date = Date()
 
     /// Date of last modification
-    var modifiedAt: Date
+    var modifiedAt: Date = Date()
 
-    /// All evaluations for this person
+    /// All evaluations for this person (optional for CloudKit compatibility)
     @Relationship(deleteRule: .cascade, inverse: \Evaluation.person)
-    var evaluations: [Evaluation]
+    var evaluations: [Evaluation]?
 
     init(
         id: UUID = UUID(),
@@ -44,17 +44,17 @@ final class Person {
 extension Person {
     /// Most recent evaluation for this person
     var latestEvaluation: Evaluation? {
-        evaluations.max { $0.timestamp < $1.timestamp }
+        evaluations?.max { $0.timestamp < $1.timestamp }
     }
 
     /// Evaluations sorted by date (newest first)
     var sortedEvaluations: [Evaluation] {
-        evaluations.sorted { $0.timestamp > $1.timestamp }
+        (evaluations ?? []).sorted { $0.timestamp > $1.timestamp }
     }
 
     /// Total number of evaluations
     var evaluationCount: Int {
-        evaluations.count
+        evaluations?.count ?? 0
     }
 
     /// Date of the most recent evaluation

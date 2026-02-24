@@ -38,6 +38,10 @@
 		<key>UIImageName</key>
 		<string>mountain.2.fill</string>
 	</dict>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
 		<string>armv7</string>

@@ -9,10 +9,17 @@ struct AMSEvalApp: App {
         do {
             let schema = Schema(versionedSchema: SchemaV1.self)
 
+            // Disable CloudKit in simulator to avoid entitlement issues during testing
+            #if targetEnvironment(simulator)
+            let cloudKitDatabase: ModelConfiguration.CloudKitDatabase = .none
+            #else
+            let cloudKitDatabase: ModelConfiguration.CloudKitDatabase = .automatic
+            #endif
+
             let modelConfiguration = ModelConfiguration(
                 schema: schema,
                 isStoredInMemoryOnly: false,
-                cloudKitDatabase: .automatic
+                cloudKitDatabase: cloudKitDatabase
             )
 
             modelContainer = try ModelContainer(

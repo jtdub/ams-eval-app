@@ -5,28 +5,28 @@ import SwiftData
 @Model
 final class Evaluation {
     /// Unique identifier
-    var id: UUID
+    var id: UUID = UUID()
 
     /// The person being evaluated
     var person: Person?
 
     /// Date and time of the evaluation
-    var timestamp: Date
+    var timestamp: Date = Date()
 
     /// Location and altitude data
     var location: LocationData?
 
     /// Vital signs (SpO2, heart rate)
-    var vitals: Vitals
+    var vitals: Vitals = Vitals()
 
     /// Lake Louise Score assessment
-    var lakeLouiseScore: LakeLouiseScore
+    var lakeLouiseScore: LakeLouiseScore = LakeLouiseScore()
 
     /// Optional notes about the evaluation
     var notes: String?
 
     /// Date of last modification
-    var modifiedAt: Date
+    var modifiedAt: Date = Date()
 
     init(
         id: UUID = UUID(),
