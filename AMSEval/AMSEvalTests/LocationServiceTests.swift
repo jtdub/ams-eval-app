@@ -16,17 +16,22 @@ final class LocationServiceTests: XCTestCase {
 
     // MARK: - Computed Properties Tests
 
-    func testIsAuthorized_WhenAuthorizedWhenInUse_ReturnsTrue() {
-        // Note: This test verifies the logic but can't actually change authorization
+    func testIsAuthorized_ReturnsConsistentValue() {
+        // Note: Authorization state depends on simulator/device settings
+        // We can only verify the property returns a consistent boolean value
         let service = LocationService()
-        // Default is notDetermined, so not authorized
-        XCTAssertFalse(service.isAuthorized)
+        let status = CLLocationManager().authorizationStatus
+        let expectedAuthorized = (status == .authorizedWhenInUse || status == .authorizedAlways)
+        XCTAssertEqual(service.isAuthorized, expectedAuthorized)
     }
 
-    func testIsPermissionDetermined_WhenNotDetermined_ReturnsFalse() {
+    func testIsPermissionDetermined_ReturnsConsistentValue() {
+        // Note: Permission state depends on simulator/device settings
+        // We can only verify the property returns a consistent boolean value
         let service = LocationService()
-        // Fresh service should have notDetermined status
-        XCTAssertFalse(service.isPermissionDetermined)
+        let status = CLLocationManager().authorizationStatus
+        let expectedDetermined = (status != .notDetermined)
+        XCTAssertEqual(service.isPermissionDetermined, expectedDetermined)
     }
 
     func testGpsAltitude_NoLocation_ReturnsNil() {
