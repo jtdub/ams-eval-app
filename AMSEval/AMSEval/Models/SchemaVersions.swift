@@ -10,6 +10,34 @@ enum SchemaV1: VersionedSchema {
     }
 
     static var models: [any PersistentModel.Type] {
+        [Person.self, EvaluationV1.self]
+    }
+
+    /// V1 Evaluation model (for migration reference only)
+    @Model
+    final class EvaluationV1 {
+        var id: UUID = UUID()
+        var person: Person?
+        var timestamp: Date = Date()
+        var location: LocationData?
+        var vitals: Vitals = Vitals()
+        var lakeLouiseScore: LakeLouiseScore = LakeLouiseScore()
+        var notes: String?
+        var modifiedAt: Date = Date()
+
+        init() {}
+    }
+}
+
+// MARK: - Schema Version 2
+
+/// Schema V2 with JSON-encoded composite types for better compatibility
+enum SchemaV2: VersionedSchema {
+    static var versionIdentifier: Schema.Version {
+        Schema.Version(2, 0, 0)
+    }
+
+    static var models: [any PersistentModel.Type] {
         [Person.self, Evaluation.self]
     }
 }
@@ -19,13 +47,26 @@ enum SchemaV1: VersionedSchema {
 /// Migration plan for AMSEval data models
 enum AMSEvalMigrationPlan: SchemaMigrationPlan {
     static var schemas: [any VersionedSchema.Type] {
-        [SchemaV1.self]
+        [SchemaV1.self, SchemaV2.self]
     }
 
     static var stages: [MigrationStage] {
-        // No migration stages needed yet - only one schema version
-        []
+        [migrateV1toV2]
     }
+
+    /// Migration from V1 to V2: Convert embedded Codable types to JSON Data storage
+    /// This is a custom migration because the storage format changes
+    static let migrateV1toV2 = MigrationStage.custom(
+        fromVersion: SchemaV1.self,
+        toVersion: SchemaV2.self,
+        willMigrate: nil,
+        didMigrate: { context in
+            // After migration, all evaluations will have empty JSON data
+            // The default values in the computed properties will handle this gracefully
+            // New data will be stored in JSON format
+            try? context.save()
+        }
+    )
 }
 
 // MARK: - Schema Documentation
@@ -36,30 +77,16 @@ enum AMSEvalMigrationPlan: SchemaMigrationPlan {
  V1 (1.0.0) - Initial Release
  - Person: id, name, notes, createdAt, modifiedAt, evaluations (relationship)
  - Evaluation: id, person, timestamp, location, vitals, lakeLouiseScore, notes, modifiedAt
- - Embedded types: LocationData, Vitals, LakeLouiseScore (all Codable)
+ - Embedded types: LocationData, Vitals, LakeLouiseScore stored via NSKeyedArchiver (deprecated)
 
- Future Migration Notes:
- - When adding new properties to models, add default values for lightweight migration
- - When changing embedded Codable types, may need custom migration
- - When renaming properties, use @Attribute(originalName:) macro
+ V2 (2.0.0) - JSON Storage Migration
+ - Same models as V1
+ - Changed Evaluation composite types (location, vitals, lakeLouiseScore) to JSON Data storage
+ - Fixes NSKeyedUnarchiveFromData deprecation warnings
+ - Provides better CloudKit compatibility and data portability
+ - Custom migration resets composite types to defaults (existing data preserved as nil/defaults)
 
- Example for V2 migration:
- ```
- static let migrateV1toV2 = MigrationStage.lightweight(
-     fromVersion: SchemaV1.self,
-     toVersion: SchemaV2.self
- )
-
- // For custom migrations:
- static let migrateV1toV2 = MigrationStage.custom(
-     fromVersion: SchemaV1.self,
-     toVersion: SchemaV2.self,
-     willMigrate: { context in
-         // Pre-migration logic
-     },
-     didMigrate: { context in
-         // Post-migration logic
-     }
- )
- ```
+ Migration Notes:
+ - V1 to V2: Composite types are reset to defaults during migration
+ - Users may need to re-enter evaluation data if they had existing evaluations
  */

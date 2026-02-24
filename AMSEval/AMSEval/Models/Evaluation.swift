@@ -13,20 +13,56 @@ final class Evaluation {
     /// Date and time of the evaluation
     var timestamp: Date = Date()
 
-    /// Location and altitude data
-    var location: LocationData?
+    /// Location and altitude data stored as JSON
+    @Attribute(.externalStorage)
+    private var locationData: Data?
 
-    /// Vital signs (SpO2, heart rate)
-    var vitals: Vitals = Vitals()
+    /// Vital signs stored as JSON
+    @Attribute(.externalStorage)
+    private var vitalsData: Data = Data()
 
-    /// Lake Louise Score assessment
-    var lakeLouiseScore: LakeLouiseScore = LakeLouiseScore()
+    /// Lake Louise Score stored as JSON
+    @Attribute(.externalStorage)
+    private var lakeLouiseScoreData: Data = Data()
 
     /// Optional notes about the evaluation
     var notes: String?
 
     /// Date of last modification
     var modifiedAt: Date = Date()
+
+    // MARK: - Computed Properties for Composite Types
+
+    /// Location and altitude data
+    var location: LocationData? {
+        get {
+            guard let data = locationData else { return nil }
+            return try? JSONDecoder().decode(LocationData.self, from: data)
+        }
+        set {
+            locationData = try? JSONEncoder().encode(newValue)
+        }
+    }
+
+    /// Vital signs (SpO2, heart rate)
+    var vitals: Vitals {
+        get {
+            (try? JSONDecoder().decode(Vitals.self, from: vitalsData)) ?? Vitals()
+        }
+        set {
+            vitalsData = (try? JSONEncoder().encode(newValue)) ?? Data()
+        }
+    }
+
+    /// Lake Louise Score assessment
+    var lakeLouiseScore: LakeLouiseScore {
+        get {
+            (try? JSONDecoder().decode(LakeLouiseScore.self, from: lakeLouiseScoreData)) ?? LakeLouiseScore()
+        }
+        set {
+            lakeLouiseScoreData = (try? JSONEncoder().encode(newValue)) ?? Data()
+        }
+    }
 
     init(
         id: UUID = UUID(),
@@ -41,9 +77,9 @@ final class Evaluation {
         self.id = id
         self.person = person
         self.timestamp = timestamp
-        self.location = location
-        self.vitals = vitals
-        self.lakeLouiseScore = lakeLouiseScore
+        self.locationData = try? JSONEncoder().encode(location)
+        self.vitalsData = (try? JSONEncoder().encode(vitals)) ?? Data()
+        self.lakeLouiseScoreData = (try? JSONEncoder().encode(lakeLouiseScore)) ?? Data()
         self.notes = notes
         self.modifiedAt = modifiedAt
     }

@@ -7,7 +7,7 @@ struct AMSEvalApp: App {
 
     init() {
         do {
-            let schema = Schema(versionedSchema: SchemaV1.self)
+            let schema = Schema(versionedSchema: SchemaV2.self)
 
             // Disable CloudKit in simulator to avoid entitlement issues during testing
             #if targetEnvironment(simulator)
