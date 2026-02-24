@@ -166,6 +166,7 @@ struct PDFExportView: View {
 
     // MARK: - Custom Date Picker Sheet
 
+    @ViewBuilder
     private var customDatePickerSheet: some View {
         NavigationStack {
             Form {

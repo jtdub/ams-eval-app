@@ -78,6 +78,29 @@ xcodebuild test -scheme AMSEval -destination 'platform=iOS Simulator,name=iPhone
 - Use async/await for all asynchronous operations
 - Follow Apple's Human Interface Guidelines
 
+### Swift Concurrency (CI Compatibility)
+
+CI uses Xcode 15.2 (Swift 5.9) which has stricter concurrency checking than newer Xcode versions. Follow these patterns to ensure builds pass in both environments:
+
+**@MainActor Views:** Always mark SwiftUI views with `@MainActor` and use `@ViewBuilder` on computed view properties:
+
+```swift
+@MainActor
+struct MyView: View {
+    var body: some View { ... }
+
+    // REQUIRED: @ViewBuilder ensures @MainActor isolation inheritance in Swift 5.9
+    @ViewBuilder
+    private var someSubview: some View {
+        NavigationStack { ... }
+    }
+}
+```
+
+**Why this matters:** In Swift 5.9, computed properties returning `some View` don't automatically inherit `@MainActor` isolation from the enclosing type. Without `@ViewBuilder`, calls to `@MainActor`-isolated SwiftUI initializers (like `NavigationStack`, `NavigationLink`) will fail with: `error: call to main actor-isolated initializer in a synchronous nonisolated context`
+
+**Task closures in @MainActor contexts:** When using `Task { }` inside `@MainActor` views, the closure captures may trigger Sendable warnings. Prefer `Task { @MainActor in ... }` for explicit isolation.
+
 ## Important Implementation Notes
 
 - **Offline-first:** All data stored locally, sync happens opportunistically
@@ -101,8 +124,10 @@ Add to Info.plist:
 
 ### Creating a new view
 1. Create SwiftUI view in appropriate `Views/` subdirectory
-2. Use `@Query` for fetching SwiftData models
-3. Use `@Environment(\.modelContext)` for mutations
+2. Mark the view struct with `@MainActor`
+3. Add `@ViewBuilder` to all computed properties that return `some View`
+4. Use `@Query` for fetching SwiftData models
+5. Use `@Environment(\.modelContext)` for mutations
 
 ### Adding reference content
 1. Add content to `Resources/ReferenceContent/` or embed in view
