@@ -2,6 +2,7 @@ import SwiftUI
 import SwiftData
 
 /// Sheet for adding a new person
+@MainActor
 struct AddPersonSheet: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
@@ -20,6 +21,7 @@ struct AddPersonSheet: View {
                     TextField("Name", text: $name)
                         .textContentType(.name)
                         .autocorrectionDisabled()
+                        .accessibilityIdentifier("personNameField")
                 } header: {
                     Text("Name")
                 } footer: {
@@ -49,6 +51,7 @@ struct AddPersonSheet: View {
                         savePerson()
                     }
                     .disabled(!isValid)
+                    .accessibilityIdentifier("savePersonButton")
                 }
             }
         }

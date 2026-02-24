@@ -31,6 +31,8 @@ struct QuickEvalView: View {
             Group {
                 if people.isEmpty {
                     emptyState
+                } else if filteredPeople.isEmpty {
+                    searchEmptyState
                 } else {
                     personList
                 }
@@ -46,6 +48,7 @@ struct QuickEvalView: View {
         }
     }
 
+    @ViewBuilder
     private var emptyState: some View {
         ContentUnavailableView {
             Label("No People", systemImage: "person.2")
@@ -57,6 +60,11 @@ struct QuickEvalView: View {
             }
             .buttonStyle(.borderedProminent)
         }
+    }
+
+    @ViewBuilder
+    private var searchEmptyState: some View {
+        ContentUnavailableView.search(text: searchText)
     }
 
     private var personList: some View {
