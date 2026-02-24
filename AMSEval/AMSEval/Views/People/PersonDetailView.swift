@@ -38,6 +38,7 @@ struct PersonDetailView: View {
                 }
                 .accessibilityLabel("More options")
                 .accessibilityHint("Edit person details or export evaluation history")
+                .accessibilityIdentifier("personOptionsMenu")
             }
         }
         .sheet(isPresented: $showingEditSheet) {
@@ -140,6 +141,7 @@ struct PersonDetailView: View {
         .controlSize(.large)
         .padding()
         .accessibilityHint("Starts a new Lake Louise Score evaluation for \(person.name)")
+        .accessibilityIdentifier("newEvaluationButton")
     }
 
     private func deleteEvaluations(at offsets: IndexSet) {

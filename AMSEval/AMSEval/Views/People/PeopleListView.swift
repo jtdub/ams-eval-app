@@ -23,6 +23,8 @@ struct PeopleListView: View {
             Group {
                 if people.isEmpty {
                     emptyState
+                } else if filteredPeople.isEmpty {
+                    searchEmptyState
                 } else {
                     peopleList
                 }
@@ -36,6 +38,7 @@ struct PeopleListView: View {
                         Image(systemName: "plus")
                     }
                     .accessibilityLabel("Add person")
+                    .accessibilityIdentifier("addPersonButton")
                 }
             }
             .searchable(text: $searchText, prompt: "Search people")
@@ -62,6 +65,7 @@ struct PeopleListView: View {
         }
     }
 
+    @ViewBuilder
     private var emptyState: some View {
         ContentUnavailableView {
             Label("No People", systemImage: "person.2")
@@ -75,15 +79,23 @@ struct PeopleListView: View {
         }
     }
 
+    @ViewBuilder
+    private var searchEmptyState: some View {
+        ContentUnavailableView.search(text: searchText)
+    }
+
+    @ViewBuilder
     private var peopleList: some View {
         List {
             ForEach(filteredPeople) { person in
                 NavigationLink(value: person) {
                     PersonRowView(person: person)
                 }
+                .accessibilityIdentifier("personRow_\(person.id)")
             }
             .onDelete(perform: deletePeople)
         }
+        .accessibilityIdentifier("peopleList")
         .navigationDestination(for: Person.self) { person in
             PersonDetailView(person: person)
         }

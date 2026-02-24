@@ -7,6 +7,7 @@ import SwiftUI
 struct ScoreOptionList: View {
     @Binding var score: Int
     let descriptions: [Int: String]
+    var identifierPrefix: String = "score"
 
     var body: some View {
         VStack(spacing: 12) {
@@ -14,7 +15,8 @@ struct ScoreOptionList: View {
                 ScoreOptionButton(
                     value: value,
                     description: descriptions[value] ?? "",
-                    isSelected: score == value
+                    isSelected: score == value,
+                    identifierPrefix: identifierPrefix
                 ) {
                     score = value
                 }
@@ -28,6 +30,7 @@ struct ScoreOptionButton: View {
     let value: Int
     let description: String
     let isSelected: Bool
+    var identifierPrefix: String = "score"
     let action: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -68,6 +71,7 @@ struct ScoreOptionButton: View {
         .accessibilityValue(isSelected ? "Selected" : "Not selected")
         .accessibilityHint("Double tap to select this score")
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .accessibilityIdentifier("\(identifierPrefix)_\(value)")
     }
 }
 
@@ -91,7 +95,8 @@ struct HeadacheStepView: View {
 
             ScoreOptionList(
                 score: $score,
-                descriptions: LakeLouiseScore.headacheDescriptions
+                descriptions: LakeLouiseScore.headacheDescriptions,
+                identifierPrefix: "headache"
             )
         }
         .padding()
@@ -112,7 +117,8 @@ struct GIStepView: View {
 
             ScoreOptionList(
                 score: $score,
-                descriptions: LakeLouiseScore.gastrointestinalDescriptions
+                descriptions: LakeLouiseScore.gastrointestinalDescriptions,
+                identifierPrefix: "gi"
             )
         }
         .padding()
@@ -133,7 +139,8 @@ struct FatigueStepView: View {
 
             ScoreOptionList(
                 score: $score,
-                descriptions: LakeLouiseScore.fatigueDescriptions
+                descriptions: LakeLouiseScore.fatigueDescriptions,
+                identifierPrefix: "fatigue"
             )
         }
         .padding()
@@ -154,7 +161,8 @@ struct DizzinessStepView: View {
 
             ScoreOptionList(
                 score: $score,
-                descriptions: LakeLouiseScore.dizzinessDescriptions
+                descriptions: LakeLouiseScore.dizzinessDescriptions,
+                identifierPrefix: "dizziness"
             )
         }
         .padding()
@@ -205,6 +213,7 @@ struct VitalsStepView: View {
                                 }
                                 .accessibilityLabel("Oxygen saturation percentage")
                                 .accessibilityHint("Enter a value between 0 and 100")
+                                .accessibilityIdentifier("spo2Field")
                             Text("%")
                                 .foregroundStyle(.secondary)
                         }
@@ -234,6 +243,7 @@ struct VitalsStepView: View {
                                 }
                                 .accessibilityLabel("Heart rate in beats per minute")
                                 .accessibilityHint("Enter a value between 30 and 250")
+                                .accessibilityIdentifier("heartRateField")
                             Text("bpm")
                                 .foregroundStyle(.secondary)
                         }

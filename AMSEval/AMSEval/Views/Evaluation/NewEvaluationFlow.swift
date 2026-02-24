@@ -2,6 +2,7 @@ import SwiftUI
 import SwiftData
 
 /// Multi-step flow for creating a new evaluation
+@MainActor
 struct NewEvaluationFlow: View {
     let person: Person
     @Environment(\.modelContext) private var modelContext
@@ -114,6 +115,7 @@ struct NewEvaluationFlow: View {
         }
     }
 
+    @ViewBuilder
     private var navigationButtons: some View {
         HStack {
             if currentStep > 0 {
@@ -125,6 +127,7 @@ struct NewEvaluationFlow: View {
                     Label("Back", systemImage: "chevron.left")
                 }
                 .buttonStyle(.bordered)
+                .accessibilityIdentifier("backStepButton")
             }
 
             Spacer()
@@ -139,6 +142,7 @@ struct NewEvaluationFlow: View {
                         .labelStyle(.titleAndIcon)
                 }
                 .buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("nextStepButton")
             } else {
                 Button {
                     saveEvaluation()
@@ -146,6 +150,7 @@ struct NewEvaluationFlow: View {
                     Label("Save", systemImage: "checkmark")
                 }
                 .buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("saveEvaluationButton")
             }
         }
         .padding()

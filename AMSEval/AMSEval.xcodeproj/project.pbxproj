@@ -55,10 +55,22 @@
 		E00000010000000000000040 /* LocationServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000040 /* LocationServiceTests.swift */; };
 		E00000010000000000000041 /* AltitudeServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000041 /* AltitudeServiceTests.swift */; };
 		E00000010000000000000042 /* AltitudeManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000042 /* AltitudeManagerTests.swift */; };
+		UI0000010000000000000001 /* AMSEvalUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = UI0000020000000000000001 /* AMSEvalUITests.swift */; };
+		UI0000010000000000000002 /* AddPersonFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = UI0000020000000000000002 /* AddPersonFlowTests.swift */; };
+		UI0000010000000000000003 /* EvaluationFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = UI0000020000000000000003 /* EvaluationFlowTests.swift */; };
+		B10000010000000000000001 /* ErrorStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000001 /* ErrorStateView.swift */; };
+		B10000010000000000000002 /* LaunchScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000002 /* LaunchScreen.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
 		E0000000B000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E00000090000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E00000060000000000000001;
+			remoteInfo = AMSEval;
+		};
+		UI0000000B000000000000001 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = E00000090000000000000001 /* Project object */;
 			proxyType = 1;
@@ -119,6 +131,12 @@
 		A10000020000000000000003 /* CloudSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSyncService.swift; sourceTree = "<group>"; };
 		E00000030000000000000001 /* AMSEval.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AMSEval.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E00000030000000000000002 /* AMSEvalTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AMSEvalTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		UI0000030000000000000001 /* AMSEvalUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AMSEvalUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		UI0000020000000000000001 /* AMSEvalUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AMSEvalUITests.swift; sourceTree = "<group>"; };
+		UI0000020000000000000002 /* AddPersonFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddPersonFlowTests.swift; sourceTree = "<group>"; };
+		UI0000020000000000000003 /* EvaluationFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvaluationFlowTests.swift; sourceTree = "<group>"; };
+		B10000020000000000000001 /* ErrorStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorStateView.swift; sourceTree = "<group>"; };
+		B10000020000000000000002 /* LaunchScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchScreen.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -136,6 +154,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		UI0000040000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -144,6 +169,7 @@
 			children = (
 				E00000050000000000000002 /* AMSEval */,
 				E00000050000000000000016 /* AMSEvalTests */,
+				UI0000050000000000000001 /* AMSEvalUITests */,
 				E00000050000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -167,6 +193,7 @@
 			children = (
 				E00000030000000000000001 /* AMSEval.app */,
 				E00000030000000000000002 /* AMSEvalTests.xctest */,
+				UI0000030000000000000001 /* AMSEvalUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -201,6 +228,7 @@
 				E00000050000000000000009 /* Reference */,
 				E00000050000000000000010 /* Settings */,
 				E00000050000000000000011 /* Components */,
+				B10000020000000000000002 /* LaunchScreen.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -261,6 +289,7 @@
 				E00000020000000000000037 /* LocationStepView.swift */,
 				E00000020000000000000038 /* PermissionRequestView.swift */,
 				5D9EAC87CE39C8037EABD82D /* ResultsStepView.swift */,
+				B10000020000000000000001 /* ErrorStateView.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -308,6 +337,16 @@
 			path = AMSEvalTests;
 			sourceTree = "<group>";
 		};
+		UI0000050000000000000001 /* AMSEvalUITests */ = {
+			isa = PBXGroup;
+			children = (
+				UI0000020000000000000001 /* AMSEvalUITests.swift */,
+				UI0000020000000000000002 /* AddPersonFlowTests.swift */,
+				UI0000020000000000000003 /* EvaluationFlowTests.swift */,
+			);
+			path = AMSEvalUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -345,6 +384,23 @@
 			productReference = E00000030000000000000002 /* AMSEvalTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		UI0000060000000000000001 /* AMSEvalUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = UI0000080000000000000001 /* Build configuration list for PBXNativeTarget "AMSEvalUITests" */;
+			buildPhases = (
+				UI0000070000000000000001 /* Sources */,
+				UI0000040000000000000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				UI0000000C000000000000001 /* PBXTargetDependency */,
+			);
+			name = AMSEvalUITests;
+			productName = AMSEvalUITests;
+			productReference = UI0000030000000000000001 /* AMSEvalUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -359,6 +415,10 @@
 						CreatedOnToolsVersion = 15.0;
 					};
 					E00000060000000000000002 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = E00000060000000000000001;
+					};
+					UI0000060000000000000001 = {
 						CreatedOnToolsVersion = 15.0;
 						TestTargetID = E00000060000000000000001;
 					};
@@ -379,6 +439,7 @@
 			targets = (
 				E00000060000000000000001 /* AMSEval */,
 				E00000060000000000000002 /* AMSEvalTests */,
+				UI0000060000000000000001 /* AMSEvalUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -439,6 +500,8 @@
 				A10000010000000000000001 /* AppColors.swift in Sources */,
 				A10000010000000000000002 /* AccessibilityHelpers.swift in Sources */,
 				A10000010000000000000003 /* CloudSyncService.swift in Sources */,
+				B10000010000000000000001 /* ErrorStateView.swift in Sources */,
+				B10000010000000000000002 /* LaunchScreen.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -456,6 +519,16 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		UI0000070000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				UI0000010000000000000001 /* AMSEvalUITests.swift in Sources */,
+				UI0000010000000000000002 /* AddPersonFlowTests.swift in Sources */,
+				UI0000010000000000000003 /* EvaluationFlowTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -463,6 +536,11 @@
 			isa = PBXTargetDependency;
 			target = E00000060000000000000001 /* AMSEval */;
 			targetProxy = E0000000B000000000000001 /* PBXContainerItemProxy */;
+		};
+		UI0000000C000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E00000060000000000000001 /* AMSEval */;
+			targetProxy = UI0000000B000000000000001 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -684,6 +762,40 @@
 			};
 			name = Release;
 		};
+		UI0000000A000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.amsevalapp.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = AMSEval;
+			};
+			name = Debug;
+		};
+		UI0000000A000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.amsevalapp.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = AMSEval;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -710,6 +822,15 @@
 			buildConfigurations = (
 				E0000000A000000000000005 /* Debug */,
 				E0000000A000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		UI0000080000000000000001 /* Build configuration list for PBXNativeTarget "AMSEvalUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				UI0000000A000000000000001 /* Debug */,
+				UI0000000A000000000000002 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
