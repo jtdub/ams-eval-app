@@ -96,7 +96,9 @@ struct PersonDetailView: View {
                 }
             } else {
                 ForEach(person.sortedEvaluations) { evaluation in
-                    NavigationLink(value: evaluation) {
+                    NavigationLink {
+                        EvaluationDetailView(evaluation: evaluation)
+                    } label: {
                         EvaluationRowView(evaluation: evaluation)
                     }
                 }
@@ -112,9 +114,6 @@ struct PersonDetailView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-        }
-        .navigationDestination(for: Evaluation.self) { evaluation in
-            EvaluationDetailView(evaluation: evaluation)
         }
     }
 
