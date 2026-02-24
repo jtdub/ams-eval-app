@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		2AEED0E061DD86904B64FFDA /* PDFExportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2820F40DD03E67012DBBA3CC /* PDFExportView.swift */; };
+		333BE207618033739F5F726B /* PDFGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89DBEE32810D7A4A3CE9246E /* PDFGenerator.swift */; };
+		76D0A9BAD9BF93C1DD98553D /* SchemaVersions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AEF7155848F3E90464C75B3 /* SchemaVersions.swift */; };
 		D50C257E196ECDDEF025A16B /* ResultsStepView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D9EAC87CE39C8037EABD82D /* ResultsStepView.swift */; };
 		E00000010000000000000001 /* AMSEvalApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000001 /* AMSEvalApp.swift */; };
 		E00000010000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000002 /* ContentView.swift */; };
@@ -62,7 +65,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		2820F40DD03E67012DBBA3CC /* PDFExportView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PDFExportView.swift; path = AMSEval/Views/Export/PDFExportView.swift; sourceTree = SOURCE_ROOT; };
+		2AEF7155848F3E90464C75B3 /* SchemaVersions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SchemaVersions.swift; path = AMSEval/Models/SchemaVersions.swift; sourceTree = SOURCE_ROOT; };
 		5D9EAC87CE39C8037EABD82D /* ResultsStepView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ResultsStepView.swift; sourceTree = "<group>"; };
+		89DBEE32810D7A4A3CE9246E /* PDFGenerator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PDFGenerator.swift; path = AMSEval/Services/PDFGenerator.swift; sourceTree = SOURCE_ROOT; };
 		E00000020000000000000001 /* AMSEvalApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AMSEvalApp.swift; sourceTree = "<group>"; };
 		E00000020000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		E00000020000000000000003 /* Person.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Person.swift; sourceTree = "<group>"; };
@@ -176,6 +182,7 @@
 				E00000020000000000000005 /* LakeLouiseScore.swift */,
 				E00000020000000000000006 /* Vitals.swift */,
 				E00000020000000000000007 /* LocationData.swift */,
+				2AEF7155848F3E90464C75B3 /* SchemaVersions.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -212,6 +219,7 @@
 				E00000020000000000000015 /* NewEvaluationFlow.swift */,
 				E00000020000000000000016 /* QuickEvalView.swift */,
 				E00000020000000000000028 /* EditEvaluationSheet.swift */,
+				2820F40DD03E67012DBBA3CC /* PDFExportView.swift */,
 			);
 			path = Evaluation;
 			sourceTree = "<group>";
@@ -257,6 +265,7 @@
 				E00000020000000000000034 /* LocationService.swift */,
 				E00000020000000000000035 /* AltitudeService.swift */,
 				E00000020000000000000036 /* AltitudeManager.swift */,
+				89DBEE32810D7A4A3CE9246E /* PDFGenerator.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -415,6 +424,9 @@
 				E00000010000000000000038 /* PermissionRequestView.swift in Sources */,
 				E00000010000000000000039 /* AltitudeCalibrationView.swift in Sources */,
 				D50C257E196ECDDEF025A16B /* ResultsStepView.swift in Sources */,
+				76D0A9BAD9BF93C1DD98553D /* SchemaVersions.swift in Sources */,
+				333BE207618033739F5F726B /* PDFGenerator.swift in Sources */,
+				2AEED0E061DD86904B64FFDA /* PDFExportView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

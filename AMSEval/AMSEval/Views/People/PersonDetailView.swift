@@ -44,8 +44,7 @@ struct PersonDetailView: View {
             NewEvaluationFlow(person: person)
         }
         .sheet(isPresented: $showingExportSheet) {
-            // TODO: Export PDF sheet (Phase 4)
-            Text("Export PDF - Coming Soon")
+            PDFExportView(person: person)
         }
         .safeAreaInset(edge: .bottom) {
             newEvaluationButton
