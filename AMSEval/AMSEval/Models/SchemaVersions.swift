@@ -1,10 +1,10 @@
 import Foundation
 import SwiftData
 
-// MARK: - Schema Version 1
+// MARK: - Current Schema
 
-/// Initial schema version with Person, Evaluation, and embedded types
-enum SchemaV1: VersionedSchema {
+/// Current schema with Person and Evaluation models
+enum CurrentSchema: VersionedSchema {
     static var versionIdentifier: Schema.Version {
         Schema.Version(1, 0, 0)
     }
@@ -19,11 +19,11 @@ enum SchemaV1: VersionedSchema {
 /// Migration plan for AMSEval data models
 enum AMSEvalMigrationPlan: SchemaMigrationPlan {
     static var schemas: [any VersionedSchema.Type] {
-        [SchemaV1.self]
+        [CurrentSchema.self]
     }
 
     static var stages: [MigrationStage] {
-        // No migration stages needed yet - only one schema version
+        // No migration stages - single schema version
         []
     }
 }
@@ -33,33 +33,13 @@ enum AMSEvalMigrationPlan: SchemaMigrationPlan {
 /*
  Schema Version History:
 
- V1 (1.0.0) - Initial Release
+ V1 (1.0.0) - Current Release
  - Person: id, name, notes, createdAt, modifiedAt, evaluations (relationship)
- - Evaluation: id, person, timestamp, location, vitals, lakeLouiseScore, notes, modifiedAt
- - Embedded types: LocationData, Vitals, LakeLouiseScore (all Codable)
+ - Evaluation: id, person, timestamp, locationData, vitalsData, lakeLouiseScoreData, notes, modifiedAt
+ - Composite types stored as JSON Data with computed property accessors
+ - Uses @Attribute(.externalStorage) for efficient blob storage
 
- Future Migration Notes:
- - When adding new properties to models, add default values for lightweight migration
- - When changing embedded Codable types, may need custom migration
- - When renaming properties, use @Attribute(originalName:) macro
-
- Example for V2 migration:
- ```
- static let migrateV1toV2 = MigrationStage.lightweight(
-     fromVersion: SchemaV1.self,
-     toVersion: SchemaV2.self
- )
-
- // For custom migrations:
- static let migrateV1toV2 = MigrationStage.custom(
-     fromVersion: SchemaV1.self,
-     toVersion: SchemaV2.self,
-     willMigrate: { context in
-         // Pre-migration logic
-     },
-     didMigrate: { context in
-         // Post-migration logic
-     }
- )
- ```
+ Note: If upgrading from a pre-release version with NSKeyedArchiver storage,
+ delete the app data and reinstall. The JSON storage format is not backwards
+ compatible with the old NSKeyedArchiver format.
  */

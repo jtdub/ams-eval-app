@@ -235,7 +235,7 @@ final class PDFGenerator {
     }
 
     private func drawEvaluationEntry(_ evaluation: Evaluation, index: Int, context: UIGraphicsPDFRendererContext) {
-        checkPageBreak(neededHeight: 180, context: context)
+        checkPageBreak(neededHeight: 240, context: context)
         drawEntryHeader(evaluation: evaluation, index: index)
         drawLocationInfo(evaluation.location)
         drawScoreTable(evaluation.lakeLouiseScore, context: context)
@@ -282,21 +282,45 @@ final class PDFGenerator {
 
     private func drawLocationInfo(_ location: LocationData?) {
         guard let location = location, location.hasData else { return }
-        let locationAttributes: [NSAttributedString.Key: Any] = [
-            .font: PDFFonts.body,
+        let labelAttributes: [NSAttributedString.Key: Any] = [
+            .font: PDFFonts.bodyBold,
             .foregroundColor: UIColor.darkGray
         ]
-        var locationParts: [String] = []
+        let valueAttributes: [NSAttributedString.Key: Any] = [
+            .font: PDFFonts.body,
+            .foregroundColor: UIColor.black
+        ]
+
+        // Location name (if provided)
+        if let name = location.locationName, !name.isEmpty {
+            let nameText = "Location: \(name)"
+            nameText.draw(at: CGPoint(x: PDFLayout.margin, y: currentY), withAttributes: labelAttributes)
+            currentY += 16
+        }
+
+        // Altitude with source
         if let altitude = location.formattedAltitude {
-            locationParts.append(altitude)
+            var altitudeText = "Altitude: \(altitude)"
+            if let source = location.altitudeSource {
+                altitudeText += " (\(source.rawValue))"
+            }
+            altitudeText.draw(at: CGPoint(x: PDFLayout.margin, y: currentY), withAttributes: valueAttributes)
+            currentY += 16
         }
-        if let name = location.locationName {
-            locationParts.append(name)
+
+        // GPS coordinates
+        if let coordinates = location.formattedCoordinates {
+            let coordText = "Coordinates: \(coordinates)"
+            coordText.draw(at: CGPoint(x: PDFLayout.margin, y: currentY), withAttributes: valueAttributes)
+            currentY += 16
         }
-        guard !locationParts.isEmpty else { return }
-        let locationText = "Location: \(locationParts.joined(separator: " - "))"
-        locationText.draw(at: CGPoint(x: PDFLayout.margin, y: currentY), withAttributes: locationAttributes)
-        currentY += 16
+
+        // Barometric pressure
+        if let pressure = location.barometricPressure {
+            let pressureText = String(format: "Barometric Pressure: %.1f hPa", pressure)
+            pressureText.draw(at: CGPoint(x: PDFLayout.margin, y: currentY), withAttributes: valueAttributes)
+            currentY += 16
+        }
     }
 
     private func drawVitalsInfo(_ vitals: Vitals) {

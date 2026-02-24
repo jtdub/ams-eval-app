@@ -21,6 +21,10 @@ struct PDFExportView: View {
     @State private var showingShareSheet = false
     @State private var tempFileURL: URL?
 
+    // Error handling
+    @State private var exportError: Error?
+    @State private var showingErrorAlert = false
+
     private let pdfGenerator = PDFGenerator()
 
     var body: some View {
@@ -61,6 +65,18 @@ struct PDFExportView: View {
             .sheet(isPresented: $showingShareSheet) {
                 if let url = tempFileURL {
                     ShareSheet(activityItems: [url])
+                }
+            }
+            .alert("Export Failed", isPresented: $showingErrorAlert) {
+                Button("Try Again") {
+                    sharePDF()
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                if let error = exportError {
+                    Text("Could not save the PDF file: \(error.localizedDescription)")
+                } else {
+                    Text("An unknown error occurred while exporting the PDF.")
                 }
             }
             .onAppear {
@@ -253,7 +269,8 @@ struct PDFExportView: View {
             tempFileURL = tempURL
             showingShareSheet = true
         } catch {
-            print("Failed to write PDF: \(error)")
+            exportError = error
+            showingErrorAlert = true
         }
     }
 
