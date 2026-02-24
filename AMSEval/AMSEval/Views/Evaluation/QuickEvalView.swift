@@ -2,6 +2,7 @@ import SwiftUI
 import SwiftData
 
 /// Quick access tab for starting a new evaluation
+@MainActor
 struct QuickEvalView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Person.name) private var people: [Person]

@@ -2,6 +2,7 @@ import SwiftUI
 import SwiftData
 
 /// List of all people being monitored
+@MainActor
 struct PeopleListView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Person.name) private var people: [Person]
