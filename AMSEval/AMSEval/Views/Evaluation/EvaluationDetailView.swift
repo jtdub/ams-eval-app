@@ -8,6 +8,7 @@ struct EvaluationDetailView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var showingDeleteConfirmation = false
+    @State private var showingEditSheet = false
 
     var body: some View {
         List {
@@ -148,6 +149,18 @@ struct EvaluationDetailView: View {
         }
         .navigationTitle("Evaluation Details")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button {
+                    showingEditSheet = true
+                } label: {
+                    Text("Edit")
+                }
+            }
+        }
+        .sheet(isPresented: $showingEditSheet) {
+            EditEvaluationSheet(evaluation: evaluation)
+        }
         .confirmationDialog(
             "Delete Evaluation?",
             isPresented: $showingDeleteConfirmation,

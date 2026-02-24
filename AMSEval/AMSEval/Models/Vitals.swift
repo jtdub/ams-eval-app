@@ -51,10 +51,8 @@ extension Vitals {
         let altitudeInt = Int(altitude)
 
         // Find the appropriate range (iterate from highest to lowest altitude)
-        for entry in altitudeSpO2Ranges.reversed() {
-            if altitudeInt >= entry.altitude {
-                return entry.range
-            }
+        if let entry = altitudeSpO2Ranges.reversed().first(where: { altitudeInt >= $0.altitude }) {
+            return entry.range
         }
 
         return altitudeSpO2Ranges.first?.range

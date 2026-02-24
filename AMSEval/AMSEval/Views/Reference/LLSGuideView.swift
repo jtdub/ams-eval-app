@@ -118,7 +118,7 @@ struct LLSGuideView: View {
 
 private struct SymptomSection: View {
     let title: String
-    var subtitle: String? = nil
+    var subtitle: String?
     var isRequired: Bool = false
     let scores: [(Int, String)]
 

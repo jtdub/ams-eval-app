@@ -8,6 +8,8 @@ struct PeopleListView: View {
     @Query(sort: \Person.name) private var people: [Person]
     @State private var searchText = ""
     @State private var showingAddPerson = false
+    @State private var personToDelete: Person?
+    @State private var showingDeleteConfirmation = false
 
     var filteredPeople: [Person] {
         if searchText.isEmpty {
@@ -40,6 +42,23 @@ struct PeopleListView: View {
             .sheet(isPresented: $showingAddPerson) {
                 AddPersonSheet()
             }
+            .confirmationDialog(
+                "Delete \(personToDelete?.name ?? "Person")?",
+                isPresented: $showingDeleteConfirmation,
+                titleVisibility: .visible
+            ) {
+                Button("Delete", role: .destructive) {
+                    if let person = personToDelete {
+                        modelContext.delete(person)
+                    }
+                    personToDelete = nil
+                }
+                Button("Cancel", role: .cancel) {
+                    personToDelete = nil
+                }
+            } message: {
+                Text("This will delete all evaluations for this person. This action cannot be undone.")
+            }
         }
     }
 
@@ -71,10 +90,9 @@ struct PeopleListView: View {
     }
 
     private func deletePeople(at offsets: IndexSet) {
-        for index in offsets {
-            let person = filteredPeople[index]
-            modelContext.delete(person)
-        }
+        guard let index = offsets.first else { return }
+        personToDelete = filteredPeople[index]
+        showingDeleteConfirmation = true
     }
 }
 
