@@ -1,6 +1,7 @@
 import SwiftUI
 
 /// Reference tab with educational content about AMS
+@MainActor
 struct ReferenceView: View {
     var body: some View {
         NavigationStack {
@@ -15,6 +16,7 @@ struct ReferenceView: View {
                             subtitle: "Understanding altitude sickness"
                         )
                     }
+                    .accessibilityHint("Learn about acute mountain sickness and its causes")
 
                     NavigationLink {
                         LLSGuideView()
@@ -25,6 +27,7 @@ struct ReferenceView: View {
                             subtitle: "How to assess symptoms"
                         )
                     }
+                    .accessibilityHint("Learn how to use the Lake Louise scoring system")
 
                     NavigationLink {
                         SpO2GuideView()
@@ -35,6 +38,7 @@ struct ReferenceView: View {
                             subtitle: "Expected oxygen levels"
                         )
                     }
+                    .accessibilityHint("Understand oxygen saturation levels at different altitudes")
 
                     NavigationLink {
                         TreatmentGuideView()
@@ -45,6 +49,7 @@ struct ReferenceView: View {
                             subtitle: "Managing AMS symptoms"
                         )
                     }
+                    .accessibilityHint("Learn about treatment options for altitude sickness")
 
                     NavigationLink {
                         WhenToDescendView()
@@ -55,6 +60,7 @@ struct ReferenceView: View {
                             subtitle: "Decision framework"
                         )
                     }
+                    .accessibilityHint("Understand when descent is necessary")
 
                     NavigationLink {
                         MedicationsView()
@@ -65,6 +71,7 @@ struct ReferenceView: View {
                             subtitle: "Diamox, Dex, Nifedipine"
                         )
                     }
+                    .accessibilityHint("Reference information about altitude medications")
                 }
             }
             .navigationTitle("Reference")
@@ -84,6 +91,7 @@ private struct ReferenceRow: View {
                 .font(.title2)
                 .foregroundStyle(Color.accentColor)
                 .frame(width: 32)
+                .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
@@ -94,6 +102,8 @@ private struct ReferenceRow: View {
             }
         }
         .padding(.vertical, 4)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(title): \(subtitle)")
     }
 }
 

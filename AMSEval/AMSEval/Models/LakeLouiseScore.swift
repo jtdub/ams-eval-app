@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 
 /// Severity level of Acute Mountain Sickness based on Lake Louise Score
 enum AMSSeverity: String, Codable, CaseIterable {
@@ -14,6 +15,55 @@ enum AMSSeverity: String, Codable, CaseIterable {
         case .moderate: return "severityModerate"
         case .severe: return "severitySevere"
         }
+    }
+
+    /// SF Symbol icon name for the severity level
+    var iconName: String {
+        switch self {
+        case .none: return "checkmark.circle.fill"
+        case .mild: return "exclamationmark.circle.fill"
+        case .moderate: return "exclamationmark.triangle.fill"
+        case .severe: return "xmark.octagon.fill"
+        }
+    }
+
+    /// Background color for badges and cards
+    var backgroundColor: Color {
+        switch self {
+        case .none: return .green
+        case .mild: return .yellow
+        case .moderate: return .orange
+        case .severe: return .red
+        }
+    }
+
+    /// Text/foreground color for badges
+    var foregroundColor: Color {
+        switch self {
+        case .none, .severe:
+            return .white
+        case .mild, .moderate:
+            return .black
+        }
+    }
+
+    /// Accessibility description for VoiceOver
+    var accessibilityDescription: String {
+        switch self {
+        case .none:
+            return "No acute mountain sickness detected"
+        case .mild:
+            return "Mild acute mountain sickness. Do not ascend further. Rest at current altitude."
+        case .moderate:
+            return "Moderate acute mountain sickness. Consider descent. Monitor closely."
+        case .severe:
+            return "Severe acute mountain sickness. Immediate descent required. Medical emergency."
+        }
+    }
+
+    /// Short accessibility label for badge
+    var accessibilityLabel: String {
+        rawValue
     }
 }
 

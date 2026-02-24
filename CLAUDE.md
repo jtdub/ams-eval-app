@@ -67,7 +67,36 @@ xcodebuild -scheme AMSEval -destination 'platform=iOS Simulator,name=iPhone 15 P
 
 # Run tests
 xcodebuild test -scheme AMSEval -destination 'platform=iOS Simulator,name=iPhone 15 Pro'
+
+# Run linter
+swiftlint lint
 ```
+
+## Pre-Commit Requirements
+
+**All checks must pass before committing changes or creating pull requests.**
+
+### Required Checks
+
+1. **Tests:** All tests must pass
+   ```bash
+   xcodebuild test -scheme AMSEval -destination 'platform=iOS Simulator,name=iPhone 15 Pro'
+   ```
+
+2. **Linting:** SwiftLint must report zero violations
+   ```bash
+   swiftlint lint
+   ```
+   - Warnings are treated as failures
+   - All violations must be resolved before committing
+   - Run from the `AMSEval/` directory (where `.swiftlint.yml` is located)
+
+### Pre-Commit Checklist
+
+- [ ] `xcodebuild build` succeeds with no errors
+- [ ] `xcodebuild test` passes all tests
+- [ ] `swiftlint lint` reports 0 violations
+- [ ] No new compiler warnings introduced
 
 ## Code Conventions
 

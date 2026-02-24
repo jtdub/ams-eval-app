@@ -11,6 +11,9 @@
 		333BE207618033739F5F726B /* PDFGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89DBEE32810D7A4A3CE9246E /* PDFGenerator.swift */; };
 		76D0A9BAD9BF93C1DD98553D /* SchemaVersions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AEF7155848F3E90464C75B3 /* SchemaVersions.swift */; };
 		D50C257E196ECDDEF025A16B /* ResultsStepView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D9EAC87CE39C8037EABD82D /* ResultsStepView.swift */; };
+		A10000010000000000000001 /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000020000000000000001 /* AppColors.swift */; };
+		A10000010000000000000002 /* AccessibilityHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000020000000000000002 /* AccessibilityHelpers.swift */; };
+		A10000010000000000000003 /* CloudSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000020000000000000003 /* CloudSyncService.swift */; };
 		E00000010000000000000001 /* AMSEvalApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000001 /* AMSEvalApp.swift */; };
 		E00000010000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000002 /* ContentView.swift */; };
 		E00000010000000000000003 /* Person.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000003 /* Person.swift */; };
@@ -111,6 +114,9 @@
 		E00000020000000000000040 /* LocationServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationServiceTests.swift; sourceTree = "<group>"; };
 		E00000020000000000000041 /* AltitudeServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AltitudeServiceTests.swift; sourceTree = "<group>"; };
 		E00000020000000000000042 /* AltitudeManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AltitudeManagerTests.swift; sourceTree = "<group>"; };
+		A10000020000000000000001 /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColors.swift; sourceTree = "<group>"; };
+		A10000020000000000000002 /* AccessibilityHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityHelpers.swift; sourceTree = "<group>"; };
+		A10000020000000000000003 /* CloudSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSyncService.swift; sourceTree = "<group>"; };
 		E00000030000000000000001 /* AMSEval.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AMSEval.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E00000030000000000000002 /* AMSEvalTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AMSEvalTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -266,6 +272,7 @@
 				E00000020000000000000035 /* AltitudeService.swift */,
 				E00000020000000000000036 /* AltitudeManager.swift */,
 				89DBEE32810D7A4A3CE9246E /* PDFGenerator.swift */,
+				A10000020000000000000003 /* CloudSyncService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -273,6 +280,8 @@
 		E00000050000000000000014 /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
+				A10000020000000000000001 /* AppColors.swift */,
+				A10000020000000000000002 /* AccessibilityHelpers.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -427,6 +436,9 @@
 				76D0A9BAD9BF93C1DD98553D /* SchemaVersions.swift in Sources */,
 				333BE207618033739F5F726B /* PDFGenerator.swift in Sources */,
 				2AEED0E061DD86904B64FFDA /* PDFExportView.swift in Sources */,
+				A10000010000000000000001 /* AppColors.swift in Sources */,
+				A10000010000000000000002 /* AccessibilityHelpers.swift in Sources */,
+				A10000010000000000000003 /* CloudSyncService.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

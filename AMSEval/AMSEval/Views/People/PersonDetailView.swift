@@ -2,6 +2,7 @@ import SwiftUI
 import SwiftData
 
 /// Detail view for a person showing info and evaluation history
+@MainActor
 struct PersonDetailView: View {
     @Bindable var person: Person
     @Environment(\.modelContext) private var modelContext
@@ -35,6 +36,8 @@ struct PersonDetailView: View {
                 } label: {
                     Image(systemName: "ellipsis.circle")
                 }
+                .accessibilityLabel("More options")
+                .accessibilityHint("Edit person details or export evaluation history")
             }
         }
         .sheet(isPresented: $showingEditSheet) {
@@ -51,6 +54,7 @@ struct PersonDetailView: View {
         }
     }
 
+    @ViewBuilder
     private var personInfoSection: some View {
         Section {
             if let notes = person.notes, !notes.isEmpty {
@@ -61,6 +65,8 @@ struct PersonDetailView: View {
                     Text(notes)
                         .font(.body)
                 }
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("Notes: \(notes)")
             }
 
             HStack {
@@ -70,6 +76,8 @@ struct PersonDetailView: View {
                 Text(person.createdAt, style: .date)
             }
             .font(.subheadline)
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("Added on \(person.createdAt.formatted(date: .long, time: .omitted))")
 
             if let lastEval = person.lastEvaluationDate {
                 HStack {
@@ -79,12 +87,15 @@ struct PersonDetailView: View {
                     Text(lastEval, style: .relative)
                 }
                 .font(.subheadline)
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("Last evaluation \(lastEval.formatted(.relative(presentation: .named)))")
             }
         } header: {
             Text("Information")
         }
     }
 
+    @ViewBuilder
     private var evaluationHistorySection: some View {
         Section {
             if person.evaluations.isEmpty {
@@ -116,6 +127,7 @@ struct PersonDetailView: View {
         }
     }
 
+    @ViewBuilder
     private var newEvaluationButton: some View {
         Button {
             showingNewEvaluation = true
@@ -127,6 +139,7 @@ struct PersonDetailView: View {
         .buttonStyle(.borderedProminent)
         .controlSize(.large)
         .padding()
+        .accessibilityHint("Starts a new Lake Louise Score evaluation for \(person.name)")
     }
 
     private func deleteEvaluations(at offsets: IndexSet) {
