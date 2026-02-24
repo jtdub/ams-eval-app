@@ -80,6 +80,11 @@ final class CloudSyncService {
 
     /// Check current iCloud account status
     func checkAccountStatus() {
+        #if targetEnvironment(simulator)
+        // Skip CloudKit check in simulator to avoid entitlement warnings
+        self.status = .offline
+        return
+        #else
         Task {
             do {
                 let accountStatus = try await CKContainer.default().accountStatus()
@@ -103,10 +108,15 @@ final class CloudSyncService {
                 self.status = .error("Cannot connect to iCloud")
             }
         }
+        #endif
     }
 
     /// Trigger a manual sync attempt
     func triggerSync() {
+        #if targetEnvironment(simulator)
+        // No-op in simulator
+        return
+        #else
         status = .syncing
 
         Task {
@@ -114,6 +124,7 @@ final class CloudSyncService {
             try? await Task.sleep(for: .milliseconds(500))
             checkAccountStatus()
         }
+        #endif
     }
 }
 
