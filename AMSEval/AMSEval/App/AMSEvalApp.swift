@@ -7,10 +7,7 @@ struct AMSEvalApp: App {
 
     init() {
         do {
-            let schema = Schema([
-                Person.self,
-                Evaluation.self
-            ])
+            let schema = Schema(versionedSchema: SchemaV1.self)
 
             let modelConfiguration = ModelConfiguration(
                 schema: schema,
@@ -20,6 +17,7 @@ struct AMSEvalApp: App {
 
             modelContainer = try ModelContainer(
                 for: schema,
+                migrationPlan: AMSEvalMigrationPlan.self,
                 configurations: [modelConfiguration]
             )
         } catch {
