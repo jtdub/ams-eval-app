@@ -2,6 +2,16 @@ import SwiftUI
 
 /// Settings view
 struct SettingsView: View {
+    /// Check if altitude calibration is set
+    private var calibrationStatus: String {
+        let offset = UserDefaults.standard.double(forKey: "altitudeCalibrationOffset")
+        let date = UserDefaults.standard.object(forKey: "lastCalibrationDate") as? Date
+        if offset != 0 || date != nil {
+            return "Calibrated"
+        }
+        return "Default"
+    }
+
     var body: some View {
         NavigationStack {
             List {
@@ -33,13 +43,12 @@ struct SettingsView: View {
                 // Altitude section
                 Section("Altitude") {
                     NavigationLink {
-                        // TODO: Altitude calibration view (Phase 3)
-                        Text("Altitude Calibration - Coming in Phase 3")
+                        AltitudeCalibrationView()
                     } label: {
                         HStack {
                             Label("Calibration", systemImage: "barometer")
                             Spacer()
-                            Text("Default")
+                            Text(calibrationStatus)
                                 .foregroundStyle(.secondary)
                         }
                     }
