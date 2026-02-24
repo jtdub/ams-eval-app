@@ -287,6 +287,7 @@ struct VitalsStepView: View {
 struct ResultsStepView: View {
     let score: LakeLouiseScore
     let vitals: Vitals
+    let locationData: LocationData?
     @Binding var notes: String
 
     var body: some View {
@@ -294,6 +295,11 @@ struct ResultsStepView: View {
             VStack(spacing: 20) {
                 // Header with severity
                 severityHeader
+
+                // Location Summary
+                if let location = locationData, location.hasData {
+                    locationSection(location)
+                }
 
                 // Score Breakdown
                 scoreBreakdownSection
@@ -313,6 +319,57 @@ struct ResultsStepView: View {
             }
             .padding()
         }
+    }
+
+    private func locationSection(_ location: LocationData) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Location")
+                .font(.headline)
+
+            if let altitude = location.formattedAltitude {
+                HStack {
+                    Label("Altitude", systemImage: "mountain.2.fill")
+                    Spacer()
+                    VStack(alignment: .trailing) {
+                        Text(altitude)
+                            .fontWeight(.semibold)
+                        if let source = location.altitudeSource {
+                            Text(source.rawValue)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
+
+            if let coords = location.formattedCoordinates {
+                HStack {
+                    Label("Coordinates", systemImage: "location.fill")
+                    Spacer()
+                    Text(coords)
+                        .font(.caption)
+                }
+            }
+
+            if let name = location.locationName, !name.isEmpty {
+                HStack {
+                    Label("Location", systemImage: "mappin")
+                    Spacer()
+                    Text(name)
+                }
+            }
+
+            if let pressure = location.barometricPressure {
+                HStack {
+                    Label("Pressure", systemImage: "barometer")
+                    Spacer()
+                    Text(String(format: "%.1f hPa", pressure))
+                }
+            }
+        }
+        .padding()
+        .background(Color(.secondarySystemBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
     private var severityHeader: some View {

@@ -38,6 +38,24 @@ struct NewEvaluationFlow: View {
         )
     }
 
+    /// Computed location data for preview
+    private var previewLocationData: LocationData? {
+        if useManualAltitude, let altitude = Double(manualAltitude) {
+            return LocationData(
+                altitude: altitude,
+                altitudeSource: .manual,
+                locationName: locationName.isEmpty ? nil : locationName
+            )
+        } else if altitudeManager.hasAltitude {
+            var locationData = altitudeManager.currentLocationData
+            locationData.locationName = locationName.isEmpty ? nil : locationName
+            return locationData
+        } else if !locationName.isEmpty {
+            return LocationData(locationName: locationName)
+        }
+        return nil
+    }
+
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
@@ -73,6 +91,7 @@ struct NewEvaluationFlow: View {
                     ResultsStepView(
                         score: previewScore,
                         vitals: Vitals(spo2: spo2, heartRate: heartRate),
+                        locationData: previewLocationData,
                         notes: $notes
                     )
                         .tag(6)
