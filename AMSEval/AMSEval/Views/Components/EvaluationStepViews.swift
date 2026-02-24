@@ -3,6 +3,7 @@ import SwiftUI
 // MARK: - Score Option Components
 
 /// Reusable score option list for LLS questions
+@MainActor
 struct ScoreOptionList: View {
     @Binding var score: Int
     let descriptions: [Int: String]
@@ -22,11 +23,18 @@ struct ScoreOptionList: View {
     }
 }
 
+@MainActor
 struct ScoreOptionButton: View {
     let value: Int
     let description: String
     let isSelected: Bool
     let action: () -> Void
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var verticalPadding: CGFloat {
+        dynamicTypeSize.isAccessibilitySize ? 20 : 16
+    }
 
     var body: some View {
         Button(action: action) {
@@ -47,18 +55,25 @@ struct ScoreOptionButton: View {
                         .foregroundStyle(.white)
                 }
             }
-            .padding()
+            .padding(.horizontal)
+            .padding(.vertical, verticalPadding)
             .frame(maxWidth: .infinity)
             .background(isSelected ? Color.accentColor : Color(.secondarySystemBackground))
             .foregroundStyle(isSelected ? .white : .primary)
             .clipShape(RoundedRectangle(cornerRadius: 12))
         }
         .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Score \(value): \(description)")
+        .accessibilityValue(isSelected ? "Selected" : "Not selected")
+        .accessibilityHint("Double tap to select this score")
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 
 // MARK: - LLS Step Views
 
+@MainActor
 struct HeadacheStepView: View {
     @Binding var score: Int
 
@@ -68,6 +83,11 @@ struct HeadacheStepView: View {
                 .font(.title2)
                 .fontWeight(.semibold)
                 .multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
+
+            Text("Headache is required for AMS diagnosis")
+                .font(.caption)
+                .foregroundStyle(.secondary)
 
             ScoreOptionList(
                 score: $score,
@@ -78,6 +98,7 @@ struct HeadacheStepView: View {
     }
 }
 
+@MainActor
 struct GIStepView: View {
     @Binding var score: Int
 
@@ -87,6 +108,7 @@ struct GIStepView: View {
                 .font(.title2)
                 .fontWeight(.semibold)
                 .multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
 
             ScoreOptionList(
                 score: $score,
@@ -97,6 +119,7 @@ struct GIStepView: View {
     }
 }
 
+@MainActor
 struct FatigueStepView: View {
     @Binding var score: Int
 
@@ -106,6 +129,7 @@ struct FatigueStepView: View {
                 .font(.title2)
                 .fontWeight(.semibold)
                 .multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
 
             ScoreOptionList(
                 score: $score,
@@ -116,6 +140,7 @@ struct FatigueStepView: View {
     }
 }
 
+@MainActor
 struct DizzinessStepView: View {
     @Binding var score: Int
 
@@ -125,6 +150,7 @@ struct DizzinessStepView: View {
                 .font(.title2)
                 .fontWeight(.semibold)
                 .multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
 
             ScoreOptionList(
                 score: $score,
@@ -137,6 +163,7 @@ struct DizzinessStepView: View {
 
 // MARK: - Vitals Step View
 
+@MainActor
 struct VitalsStepView: View {
     @Binding var spo2: Int?
     @Binding var heartRate: Int?
@@ -152,6 +179,7 @@ struct VitalsStepView: View {
                 Text("Enter Vitals (Optional)")
                     .font(.title2)
                     .fontWeight(.semibold)
+                    .accessibilityAddTraits(.isHeader)
 
                 Text("If you have a pulse oximeter, enter the readings below.")
                     .font(.subheadline)
@@ -175,6 +203,8 @@ struct VitalsStepView: View {
                                 .onChange(of: spo2Text) { _, newValue in
                                     validateSpO2(newValue)
                                 }
+                                .accessibilityLabel("Oxygen saturation percentage")
+                                .accessibilityHint("Enter a value between 0 and 100")
                             Text("%")
                                 .foregroundStyle(.secondary)
                         }
@@ -182,6 +212,7 @@ struct VitalsStepView: View {
                             Text(error)
                                 .font(.caption)
                                 .foregroundStyle(.red)
+                                .accessibilityLabel("Error: \(error)")
                         }
                     }
 
@@ -201,6 +232,8 @@ struct VitalsStepView: View {
                                 .onChange(of: heartRateText) { _, newValue in
                                     validateHeartRate(newValue)
                                 }
+                                .accessibilityLabel("Heart rate in beats per minute")
+                                .accessibilityHint("Enter a value between 30 and 250")
                             Text("bpm")
                                 .foregroundStyle(.secondary)
                         }
@@ -208,6 +241,7 @@ struct VitalsStepView: View {
                             Text(error)
                                 .font(.caption)
                                 .foregroundStyle(.red)
+                                .accessibilityLabel("Error: \(error)")
                         }
                     }
                 }
@@ -232,6 +266,8 @@ struct VitalsStepView: View {
                 .padding()
                 .background(Color(.secondarySystemBackground))
                 .clipShape(RoundedRectangle(cornerRadius: 8))
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("Measurement tips: Warm hands before measuring SpO2. Rest for 2 minutes before taking readings. Remove nail polish for accurate SpO2.")
             }
             .padding()
         }

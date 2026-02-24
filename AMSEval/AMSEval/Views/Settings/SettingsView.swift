@@ -1,7 +1,17 @@
 import SwiftUI
 
 /// Settings view
+@MainActor
 struct SettingsView: View {
+    @State private var cloudSyncService = CloudSyncService()
+
+    /// App version from bundle
+    private var appVersion: String {
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
+        return "\(version) (\(build))"
+    }
+
     /// Check if altitude calibration is set
     private var calibrationStatus: String {
         let offset = UserDefaults.standard.double(forKey: "altitudeCalibrationOffset")
@@ -12,92 +22,162 @@ struct SettingsView: View {
         return "Default"
     }
 
+    /// Calibration offset for display
+    private var calibrationOffset: String {
+        let offset = UserDefaults.standard.double(forKey: "altitudeCalibrationOffset")
+        if offset == 0 {
+            return "No offset"
+        }
+        return String(format: "%+.0f m", offset)
+    }
+
     var body: some View {
         NavigationStack {
             List {
-                // iCloud Sync section
-                Section("iCloud Sync") {
-                    HStack {
-                        Label("Status", systemImage: "icloud.fill")
-                        Spacer()
-                        Text("Synced")
+                iCloudSyncSection
+
+                altitudeSection
+
+                aboutSection
+
+                supportSection
+            }
+            .navigationTitle("Settings")
+        }
+    }
+
+    // MARK: - iCloud Sync Section
+
+    @ViewBuilder
+    private var iCloudSyncSection: some View {
+        Section("iCloud Sync") {
+            // Status row
+            HStack {
+                Label("Status", systemImage: "icloud.fill")
+                Spacer()
+                Text(cloudSyncService.status.description)
+                    .foregroundStyle(.secondary)
+                Image(systemName: cloudSyncService.status.iconName)
+                    .foregroundStyle(syncStatusColor)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("iCloud sync status")
+            .accessibilityValue(cloudSyncService.status.accessibilityLabel)
+
+            // Last sync row
+            HStack {
+                Label("Last Sync", systemImage: "clock")
+                Spacer()
+                Text(cloudSyncService.formattedLastSync)
+                    .foregroundStyle(.secondary)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("Last sync")
+            .accessibilityValue(cloudSyncService.formattedLastSync)
+
+            // Sync button
+            Button {
+                cloudSyncService.triggerSync()
+            } label: {
+                Label("Sync Now", systemImage: "arrow.triangle.2.circlepath")
+            }
+            .accessibilityHint("Triggers a manual sync with iCloud")
+        }
+    }
+
+    private var syncStatusColor: Color {
+        switch cloudSyncService.status {
+        case .synced: return AppColors.SyncStatus.synced
+        case .syncing: return AppColors.SyncStatus.syncing
+        case .offline: return AppColors.SyncStatus.offline
+        case .error: return AppColors.SyncStatus.error
+        }
+    }
+
+    // MARK: - Altitude Section
+
+    @ViewBuilder
+    private var altitudeSection: some View {
+        Section("Altitude") {
+            NavigationLink {
+                AltitudeCalibrationView()
+            } label: {
+                HStack {
+                    Label("Calibration", systemImage: "barometer")
+                    Spacer()
+                    VStack(alignment: .trailing, spacing: 2) {
+                        Text(calibrationStatus)
                             .foregroundStyle(.secondary)
-                        Image(systemName: "checkmark.circle.fill")
-                            .foregroundStyle(.green)
-                    }
-
-                    HStack {
-                        Label("Last Sync", systemImage: "clock")
-                        Spacer()
-                        Text("Just now")
-                            .foregroundStyle(.secondary)
-                    }
-
-                    Button {
-                        // TODO: Trigger manual sync
-                    } label: {
-                        Label("Sync Now", systemImage: "arrow.triangle.2.circlepath")
-                    }
-                }
-
-                // Altitude section
-                Section("Altitude") {
-                    NavigationLink {
-                        AltitudeCalibrationView()
-                    } label: {
-                        HStack {
-                            Label("Calibration", systemImage: "barometer")
-                            Spacer()
-                            Text(calibrationStatus)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                }
-
-                // About section
-                Section("About") {
-                    HStack {
-                        Label("Version", systemImage: "info.circle")
-                        Spacer()
-                        Text("1.0.0")
-                            .foregroundStyle(.secondary)
-                    }
-
-                    NavigationLink {
-                        LakeLouiseInfoView()
-                    } label: {
-                        Label("Lake Louise Score Info", systemImage: "doc.text")
-                    }
-
-                    NavigationLink {
-                        DisclaimerView()
-                    } label: {
-                        Label("Medical Disclaimer", systemImage: "exclamationmark.shield")
-                    }
-
-                    Link(destination: URL(string: "https://example.com/privacy")!) {
-                        HStack {
-                            Label("Privacy Policy", systemImage: "hand.raised")
-                            Spacer()
-                            Image(systemName: "arrow.up.right.square")
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                }
-
-                // Support section
-                Section("Support") {
-                    Link(destination: URL(string: "mailto:support@example.com")!) {
-                        HStack {
-                            Label("Send Feedback", systemImage: "envelope")
-                            Spacer()
-                            Image(systemName: "arrow.up.right.square")
-                                .foregroundStyle(.secondary)
+                        if calibrationStatus == "Calibrated" {
+                            Text(calibrationOffset)
+                                .font(.caption)
+                                .foregroundStyle(.tertiary)
                         }
                     }
                 }
             }
-            .navigationTitle("Settings")
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("Altitude calibration")
+            .accessibilityValue("\(calibrationStatus), \(calibrationOffset)")
+            .accessibilityHint("Opens altitude calibration settings")
+        }
+    }
+
+    // MARK: - About Section
+
+    @ViewBuilder
+    private var aboutSection: some View {
+        Section("About") {
+            HStack {
+                Label("Version", systemImage: "info.circle")
+                Spacer()
+                Text(appVersion)
+                    .foregroundStyle(.secondary)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("App version")
+            .accessibilityValue(appVersion)
+
+            NavigationLink {
+                LakeLouiseInfoView()
+            } label: {
+                Label("Lake Louise Score Info", systemImage: "doc.text")
+            }
+            .accessibilityHint("Learn about the Lake Louise scoring system")
+
+            NavigationLink {
+                DisclaimerView()
+            } label: {
+                Label("Medical Disclaimer", systemImage: "exclamationmark.shield")
+            }
+            .accessibilityHint("View important medical disclaimer information")
+
+            Link(destination: URL(string: "https://example.com/privacy")!) {
+                HStack {
+                    Label("Privacy Policy", systemImage: "hand.raised")
+                    Spacer()
+                    Image(systemName: "arrow.up.right.square")
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .accessibilityHint("Opens privacy policy in browser")
+        }
+    }
+
+    // MARK: - Support Section
+
+    @ViewBuilder
+    private var supportSection: some View {
+        Section("Support") {
+            Link(destination: URL(string: "mailto:support@example.com")!) {
+                HStack {
+                    Label("Send Feedback", systemImage: "envelope")
+                    Spacer()
+                    Image(systemName: "arrow.up.right.square")
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .accessibilityHint("Opens email app to send feedback")
         }
     }
 }
@@ -183,6 +263,7 @@ private struct DisclaimerPoint: View {
             Text(text)
                 .font(.subheadline)
         }
+        .accessibilityElement(children: .combine)
     }
 }
 

@@ -1,8 +1,30 @@
 import SwiftUI
 
 /// Row view for a person in the list
+@MainActor
 struct PersonRowView: View {
     let person: Person
+
+    private var accessibilityLabel: String {
+        var label = person.name
+
+        if let latestEval = person.latestEvaluation {
+            label += ", latest evaluation: \(latestEval.severity.rawValue)"
+            label += ", score \(latestEval.totalScore)"
+
+            if let spo2 = latestEval.vitals.spo2 {
+                label += ", oxygen \(spo2) percent"
+            }
+        } else {
+            label += ", no evaluations yet"
+        }
+
+        if person.evaluationCount > 0 {
+            label += ", \(person.evaluationCount) total evaluation\(person.evaluationCount == 1 ? "" : "s")"
+        }
+
+        return label
+    }
 
     var body: some View {
         HStack {
@@ -44,6 +66,9 @@ struct PersonRowView: View {
             }
         }
         .padding(.vertical, 4)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(accessibilityLabel)
+        .accessibilityHint("Double tap to view details and evaluation history")
     }
 }
 

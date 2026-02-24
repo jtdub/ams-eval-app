@@ -1,6 +1,7 @@
 import SwiftUI
 
 /// View for calibrating barometric altitude
+@MainActor
 struct AltitudeCalibrationView: View {
     @State private var altitudeService = AltitudeService()
     @State private var knownAltitude = ""
@@ -43,6 +44,7 @@ struct AltitudeCalibrationView: View {
                     Label("Reset to Default", systemImage: "arrow.counterclockwise")
                 }
                 .disabled(!altitudeService.isCalibrated)
+                .accessibilityHint("Removes calibration offset and returns to default altitude calculations")
             }
         }
         .navigationTitle("Altitude Calibration")
@@ -70,120 +72,143 @@ struct AltitudeCalibrationView: View {
 
     // MARK: - Current Readings Content
 
+    @ViewBuilder
     private var currentReadingsContent: some View {
-        Group {
-            HStack {
-                Label("Pressure", systemImage: "barometer")
-                Spacer()
-                if let pressure = altitudeService.currentPressure {
-                    Text(String(format: "%.1f hPa", pressure))
-                        .foregroundStyle(.secondary)
-                } else {
-                    Text("Detecting...")
-                        .foregroundStyle(.secondary)
-                }
-            }
-
-            HStack {
-                Label("Raw Altitude", systemImage: "arrow.up.to.line")
-                Spacer()
-                if let altitude = altitudeService.rawAltitude {
-                    Text("\(Int(altitude)) m")
-                        .foregroundStyle(.secondary)
-                } else {
-                    Text("--")
-                        .foregroundStyle(.secondary)
-                }
-            }
-
-            HStack {
-                Label("Calibrated Altitude", systemImage: "checkmark.circle")
-                Spacer()
-                if let altitude = altitudeService.calibratedAltitude {
-                    Text("\(Int(altitude)) m")
-                        .foregroundStyle(.secondary)
-                        .fontWeight(.semibold)
-                } else {
-                    Text("--")
-                        .foregroundStyle(.secondary)
-                }
-            }
-
-            HStack {
-                Label("Calibration Offset", systemImage: "plusminus")
-                Spacer()
-                Text("\(Int(altitudeService.calibrationOffset)) m")
+        HStack {
+            Label("Pressure", systemImage: "barometer")
+            Spacer()
+            if let pressure = altitudeService.currentPressure {
+                Text(String(format: "%.1f hPa", pressure))
+                    .foregroundStyle(.secondary)
+            } else {
+                Text("Detecting...")
                     .foregroundStyle(.secondary)
             }
         }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Barometric pressure")
+        .accessibilityValue(altitudeService.currentPressure.map { String(format: "%.1f hectopascals", $0) } ?? "Detecting")
+
+        HStack {
+            Label("Raw Altitude", systemImage: "arrow.up.to.line")
+            Spacer()
+            if let altitude = altitudeService.rawAltitude {
+                Text("\(Int(altitude)) m")
+                    .foregroundStyle(.secondary)
+            } else {
+                Text("--")
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Raw altitude")
+        .accessibilityValue(altitudeService.rawAltitude.map { "\(Int($0)) meters" } ?? "Not available")
+
+        HStack {
+            Label("Calibrated Altitude", systemImage: "checkmark.circle")
+            Spacer()
+            if let altitude = altitudeService.calibratedAltitude {
+                Text("\(Int(altitude)) m")
+                    .foregroundStyle(.secondary)
+                    .fontWeight(.semibold)
+            } else {
+                Text("--")
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Calibrated altitude")
+        .accessibilityValue(altitudeService.calibratedAltitude.map { "\(Int($0)) meters" } ?? "Not available")
+
+        HStack {
+            Label("Calibration Offset", systemImage: "plusminus")
+            Spacer()
+            Text("\(Int(altitudeService.calibrationOffset)) m")
+                .foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Calibration offset")
+        .accessibilityValue("\(Int(altitudeService.calibrationOffset)) meters")
     }
 
     // MARK: - Calibration Content
 
+    @ViewBuilder
     private var calibrationContent: some View {
-        Group {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Known Altitude")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Known Altitude")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
 
-                HStack {
-                    TextField("Enter altitude", text: $knownAltitude)
-                        .keyboardType(.numberPad)
-                        .textFieldStyle(.roundedBorder)
-
-                    Text("meters")
-                        .foregroundStyle(.secondary)
-                }
-            }
-
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Location Name (Optional)")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-
-                TextField("e.g., Trailhead, Base Camp", text: $locationName)
+            HStack {
+                TextField("Enter altitude", text: $knownAltitude)
+                    .keyboardType(.numberPad)
                     .textFieldStyle(.roundedBorder)
-            }
+                    .accessibilityLabel("Known altitude in meters")
+                    .accessibilityHint("Enter the actual altitude at your current location")
 
-            Button {
-                calibrate()
-            } label: {
-                Label("Calibrate Now", systemImage: "checkmark.circle.fill")
+                Text("meters")
+                    .foregroundStyle(.secondary)
             }
-            .disabled(knownAltitude.isEmpty || Int(knownAltitude) == nil)
         }
+
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Location Name (Optional)")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+
+            TextField("e.g., Trailhead, Base Camp", text: $locationName)
+                .textFieldStyle(.roundedBorder)
+                .accessibilityLabel("Location name")
+                .accessibilityHint("Optional name for this calibration location")
+        }
+
+        Button {
+            calibrate()
+        } label: {
+            Label("Calibrate Now", systemImage: "checkmark.circle.fill")
+        }
+        .disabled(knownAltitude.isEmpty || Int(knownAltitude) == nil)
+        .accessibilityHint("Sets the altitude offset based on the known altitude you entered")
     }
 
     // MARK: - Last Calibration Content
 
+    @ViewBuilder
     private var lastCalibrationContent: some View {
-        Group {
-            if let date = altitudeService.lastCalibrationDate {
-                HStack {
-                    Label("Date", systemImage: "calendar")
-                    Spacer()
-                    Text(date, style: .date)
-                        .foregroundStyle(.secondary)
-                }
-            }
-
-            if let name = altitudeService.calibrationLocationName, !name.isEmpty {
-                HStack {
-                    Label("Location", systemImage: "mappin")
-                    Spacer()
-                    Text(name)
-                        .foregroundStyle(.secondary)
-                }
-            }
-
+        if let date = altitudeService.lastCalibrationDate {
             HStack {
-                Label("Offset Applied", systemImage: "plusminus")
+                Label("Date", systemImage: "calendar")
                 Spacer()
-                Text("\(Int(altitudeService.calibrationOffset)) m")
+                Text(date, style: .date)
                     .foregroundStyle(.secondary)
             }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("Calibration date")
+            .accessibilityValue(date.formatted(date: .long, time: .omitted))
         }
+
+        if let name = altitudeService.calibrationLocationName, !name.isEmpty {
+            HStack {
+                Label("Location", systemImage: "mappin")
+                Spacer()
+                Text(name)
+                    .foregroundStyle(.secondary)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("Calibration location")
+            .accessibilityValue(name)
+        }
+
+        HStack {
+            Label("Offset Applied", systemImage: "plusminus")
+            Spacer()
+            Text("\(Int(altitudeService.calibrationOffset)) m")
+                .foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Applied offset")
+        .accessibilityValue("\(Int(altitudeService.calibrationOffset)) meters")
     }
 
     // MARK: - Actions

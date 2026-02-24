@@ -2,6 +2,7 @@ import SwiftUI
 
 // MARK: - Results Step View
 
+@MainActor
 struct ResultsStepView: View {
     let score: LakeLouiseScore
     let vitals: Vitals
@@ -39,50 +40,29 @@ struct ResultsStepView: View {
         }
     }
 
+    @ViewBuilder
     private func locationSection(_ location: LocationData) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Location")
                 .font(.headline)
 
             if let altitude = location.formattedAltitude {
-                HStack {
-                    Label("Altitude", systemImage: "mountain.2.fill")
-                    Spacer()
-                    VStack(alignment: .trailing) {
-                        Text(altitude)
-                            .fontWeight(.semibold)
-                        if let source = location.altitudeSource {
-                            Text(source.rawValue)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                }
+                LocationAltitudeRow(altitude: altitude, source: location.altitudeSource)
             }
-
             if let coords = location.formattedCoordinates {
-                HStack {
-                    Label("Coordinates", systemImage: "location.fill")
-                    Spacer()
-                    Text(coords)
-                        .font(.caption)
-                }
+                LocationInfoRow(icon: "location.fill", label: "Coordinates",
+                                value: coords, accessibilityLabel: "Coordinates: \(coords)")
             }
-
             if let name = location.locationName, !name.isEmpty {
-                HStack {
-                    Label("Location", systemImage: "mappin")
-                    Spacer()
-                    Text(name)
-                }
+                LocationInfoRow(icon: "mappin", label: "Location",
+                                value: name, accessibilityLabel: "Location name: \(name)")
             }
-
             if let pressure = location.barometricPressure {
-                HStack {
-                    Label("Pressure", systemImage: "barometer")
-                    Spacer()
-                    Text(String(format: "%.1f hPa", pressure))
-                }
+                LocationInfoRow(
+                    icon: "barometer", label: "Pressure",
+                    value: String(format: "%.1f hPa", pressure),
+                    accessibilityLabel: "Barometric pressure: \(String(format: "%.1f", pressure)) hectopascals"
+                )
             }
         }
         .padding()
@@ -90,6 +70,7 @@ struct ResultsStepView: View {
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
+    @ViewBuilder
     private var severityHeader: some View {
         VStack(spacing: 12) {
             Text("Evaluation Summary")
@@ -114,10 +95,14 @@ struct ResultsStepView: View {
         }
         .padding()
         .frame(maxWidth: .infinity)
-        .background(backgroundColorForSeverity)
+        .background(AppColors.Severity.cardBackground(for: score.severity))
         .clipShape(RoundedRectangle(cornerRadius: 12))
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Evaluation summary: \(score.severity.rawValue), Lake Louise Score \(score.totalScore) out of 12")
+        .accessibilityHint(score.severity.accessibilityDescription)
     }
 
+    @ViewBuilder
     private var scoreBreakdownSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Score Breakdown")
@@ -150,6 +135,7 @@ struct ResultsStepView: View {
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
+    @ViewBuilder
     private var vitalsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Vitals")
@@ -158,11 +144,13 @@ struct ResultsStepView: View {
             if let spo2 = vitals.spo2 {
                 HStack {
                     Label("SpO2", systemImage: "heart.fill")
-                        .foregroundStyle(.red)
+                        .foregroundStyle(AppColors.spo2Color(for: spo2))
                     Spacer()
                     Text("\(spo2)%")
                         .fontWeight(.semibold)
                 }
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("Oxygen saturation: \(spo2) percent")
             }
             if let hr = vitals.heartRate {
                 HStack {
@@ -171,6 +159,8 @@ struct ResultsStepView: View {
                     Text("\(hr) bpm")
                         .fontWeight(.semibold)
                 }
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("Heart rate: \(hr) beats per minute")
             }
         }
         .padding()
@@ -178,6 +168,7 @@ struct ResultsStepView: View {
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
+    @ViewBuilder
     private var recommendationsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Recommendations")
@@ -191,13 +182,17 @@ struct ResultsStepView: View {
                     Text(recommendation)
                         .font(.subheadline)
                 }
+                .accessibilityElement(children: .combine)
             }
         }
         .padding()
         .background(Color(.secondarySystemBackground))
         .clipShape(RoundedRectangle(cornerRadius: 12))
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Recommendations for \(score.severity.rawValue)")
     }
 
+    @ViewBuilder
     private var notesSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Notes (Optional)")
@@ -205,15 +200,8 @@ struct ResultsStepView: View {
             TextField("Add any additional observations...", text: $notes, axis: .vertical)
                 .lineLimit(3...6)
                 .textFieldStyle(.roundedBorder)
-        }
-    }
-
-    private var backgroundColorForSeverity: Color {
-        switch score.severity {
-        case .none: return Color.green.opacity(0.15)
-        case .mild: return Color.yellow.opacity(0.15)
-        case .moderate: return Color.orange.opacity(0.15)
-        case .severe: return Color.red.opacity(0.15)
+                .accessibilityLabel("Notes")
+                .accessibilityHint("Add any additional observations about this evaluation")
         }
     }
 
@@ -252,6 +240,7 @@ struct ResultsStepView: View {
 
 // MARK: - Score Breakdown Row
 
+@MainActor
 struct ScoreBreakdownRow: View {
     let title: String
     let score: Int
@@ -280,20 +269,56 @@ struct ScoreBreakdownRow: View {
             Text("\(score)")
                 .font(.headline)
                 .fontWeight(.bold)
-                .foregroundStyle(colorForScore)
+                .foregroundStyle(AppColors.scoreColor(for: score))
                 .frame(width: 30, height: 30)
-                .background(colorForScore.opacity(0.2))
+                .background(AppColors.scoreColor(for: score).opacity(0.2))
                 .clipShape(Circle())
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(scoreAccessibilityDescription(symptom: title, score: score, description: description))
+        .accessibilityValue(isRequired ? "Required for AMS diagnosis" : "")
     }
+}
 
-    private var colorForScore: Color {
-        switch score {
-        case 0: return .green
-        case 1: return .yellow
-        case 2: return .orange
-        case 3: return .red
-        default: return .primary
+// MARK: - Location Info Rows
+
+private struct LocationInfoRow: View {
+    let icon: String
+    let label: String
+    let value: String
+    let accessibilityLabel: String
+
+    var body: some View {
+        HStack {
+            Label(label, systemImage: icon)
+            Spacer()
+            Text(value)
+                .font(.caption)
         }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(accessibilityLabel)
+    }
+}
+
+private struct LocationAltitudeRow: View {
+    let altitude: String
+    let source: AltitudeSource?
+
+    var body: some View {
+        HStack {
+            Label("Altitude", systemImage: "mountain.2.fill")
+            Spacer()
+            VStack(alignment: .trailing) {
+                Text(altitude)
+                    .fontWeight(.semibold)
+                if let source = source {
+                    Text(source.rawValue)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Altitude: \(altitude)")
     }
 }

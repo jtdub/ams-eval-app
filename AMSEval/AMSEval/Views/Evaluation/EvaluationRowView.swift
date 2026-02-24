@@ -1,8 +1,25 @@
 import SwiftUI
 
 /// Row view for an evaluation in a list
+@MainActor
 struct EvaluationRowView: View {
     let evaluation: Evaluation
+
+    private var accessibilityLabel: String {
+        var label = "\(evaluation.formattedDate) at \(evaluation.formattedTime)"
+        label += ", Lake Louise Score \(evaluation.totalScore)"
+        label += ", \(evaluation.severity.rawValue)"
+
+        if let spo2 = evaluation.vitals.spo2 {
+            label += ", oxygen saturation \(spo2) percent"
+        }
+
+        if let altitude = evaluation.location?.formattedAltitude {
+            label += ", altitude \(altitude)"
+        }
+
+        return label
+    }
 
     var body: some View {
         HStack {
@@ -35,7 +52,7 @@ struct EvaluationRowView: View {
                         HStack(spacing: 2) {
                             Image(systemName: "heart.fill")
                                 .font(.caption2)
-                                .foregroundStyle(.red)
+                                .foregroundStyle(AppColors.spo2Color(for: spo2))
                             Text("\(spo2)%")
                                 .font(.caption)
                         }
@@ -62,6 +79,9 @@ struct EvaluationRowView: View {
                 .foregroundStyle(.tertiary)
         }
         .padding(.vertical, 4)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(accessibilityLabel)
+        .accessibilityHint("Double tap to view full evaluation details")
     }
 }
 
