@@ -77,6 +77,9 @@ final class LocationService: NSObject, @unchecked Sendable {
     private let locationManager: CLLocationManager
     private var locationContinuation: CheckedContinuation<CLLocation, Error>?
 
+    /// Timeout duration for location requests in seconds
+    private let locationTimeout: TimeInterval = 30
+
     // MARK: - Initialization
 
     override init() {
@@ -94,7 +97,7 @@ final class LocationService: NSObject, @unchecked Sendable {
         locationManager.requestWhenInUseAuthorization()
     }
 
-    /// Get current location asynchronously
+    /// Get current location asynchronously with timeout
     func getCurrentLocation() async throws -> CLLocation {
         guard isAuthorized else {
             throw LocationError.notAuthorized
@@ -107,9 +110,32 @@ final class LocationService: NSObject, @unchecked Sendable {
             isLoading = false
         }
 
-        return try await withCheckedThrowingContinuation { continuation in
-            self.locationContinuation = continuation
-            locationManager.requestLocation()
+        return try await withThrowingTaskGroup(of: CLLocation.self) { group in
+            // Task 1: Request location
+            group.addTask {
+                try await withCheckedThrowingContinuation { continuation in
+                    Task { @MainActor in
+                        self.locationContinuation = continuation
+                        self.locationManager.requestLocation()
+                    }
+                }
+            }
+
+            // Task 2: Timeout
+            group.addTask {
+                try await Task.sleep(for: .seconds(self.locationTimeout))
+                throw LocationError.timeout
+            }
+
+            // Return first successful result or throw first error
+            guard let result = try await group.next() else {
+                throw LocationError.timeout
+            }
+
+            // Cancel remaining tasks
+            group.cancelAll()
+
+            return result
         }
     }
 
