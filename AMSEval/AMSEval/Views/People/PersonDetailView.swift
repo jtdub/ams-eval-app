@@ -32,7 +32,7 @@ struct PersonDetailView: View {
                     } label: {
                         Label("Export PDF", systemImage: "square.and.arrow.up")
                     }
-                    .disabled(person.evaluations.isEmpty)
+                    .disabled(person.evaluations?.isEmpty ?? true)
                 } label: {
                     Image(systemName: "ellipsis.circle")
                 }
@@ -99,7 +99,7 @@ struct PersonDetailView: View {
     @ViewBuilder
     private var evaluationHistorySection: some View {
         Section {
-            if person.evaluations.isEmpty {
+            if person.evaluations?.isEmpty ?? true {
                 ContentUnavailableView {
                     Label("No Evaluations", systemImage: "list.clipboard")
                 } description: {
@@ -119,7 +119,7 @@ struct PersonDetailView: View {
             HStack {
                 Text("Evaluation History")
                 Spacer()
-                if !person.evaluations.isEmpty {
+                if !(person.evaluations?.isEmpty ?? true) {
                     Text("\(person.evaluationCount) total")
                         .font(.caption)
                         .foregroundStyle(.secondary)
