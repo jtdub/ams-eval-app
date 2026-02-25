@@ -215,18 +215,31 @@ struct PDFExportView: View {
         isGenerating = true
 
         Task {
-            let dateRange = calculateDateRange()
-            let evaluations = person.sortedEvaluations
+            do {
+                let dateRange = calculateDateRange()
+                let evaluations = person.sortedEvaluations
 
-            let data = pdfGenerator.generateReport(
-                person: person,
-                evaluations: evaluations,
-                dateRange: dateRange
-            )
+                let data = pdfGenerator.generateReport(
+                    person: person,
+                    evaluations: evaluations,
+                    dateRange: dateRange
+                )
 
-            await MainActor.run {
-                self.pdfData = data
-                self.isGenerating = false
+                // Verify the PDF data is valid
+                guard !data.isEmpty else {
+                    throw PDFGenerationError.emptyData
+                }
+
+                await MainActor.run {
+                    self.pdfData = data
+                    self.isGenerating = false
+                }
+            } catch {
+                await MainActor.run {
+                    self.exportError = error
+                    self.showingErrorAlert = true
+                    self.isGenerating = false
+                }
             }
         }
     }
@@ -278,6 +291,22 @@ struct PDFExportView: View {
         // Clean up temp file
         if let url = tempFileURL {
             try? FileManager.default.removeItem(at: url)
+        }
+    }
+}
+
+// MARK: - PDF Generation Error
+
+enum PDFGenerationError: LocalizedError {
+    case emptyData
+    case generationFailed
+
+    var errorDescription: String? {
+        switch self {
+        case .emptyData:
+            return "PDF generation produced no data"
+        case .generationFailed:
+            return "Failed to generate PDF report"
         }
     }
 }

@@ -28,14 +28,15 @@ final class Person {
         name: String,
         notes: String? = nil,
         createdAt: Date = Date(),
-        modifiedAt: Date = Date()
+        modifiedAt: Date = Date(),
+        evaluations: [Evaluation]? = nil
     ) {
         self.id = id
         self.name = name
         self.notes = notes
         self.createdAt = createdAt
         self.modifiedAt = modifiedAt
-        self.evaluations = []
+        self.evaluations = evaluations
     }
 }
 
