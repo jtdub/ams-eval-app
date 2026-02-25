@@ -2,8 +2,8 @@ import SwiftUI
 
 // MARK: - App Configuration URLs
 private enum AppURLs {
-    static let gitHubIssues = "https://github.com/jtdub/ams-eval-feedback/issues"
-    static let gitHubDiscussions = "https://github.com/jtdub/ams-eval-feedback/discussions"
+    static let gitHubIssues = URL(string: "https://github.com/jtdub/ams-eval-feedback/issues")
+    static let gitHubDiscussions = URL(string: "https://github.com/jtdub/ams-eval-feedback/discussions")
 }
 
 /// Settings view
@@ -172,25 +172,29 @@ struct SettingsView: View {
     @ViewBuilder
     private var supportSection: some View {
         Section("Support") {
-            Link(destination: URL(string: AppURLs.gitHubIssues)!) {
-                HStack {
-                    Label("Report Issue", systemImage: "ladybug")
-                    Spacer()
-                    Image(systemName: "arrow.up.right.square")
-                        .foregroundStyle(.secondary)
+            if let issuesURL = AppURLs.gitHubIssues {
+                Link(destination: issuesURL) {
+                    HStack {
+                        Label("Report Issue", systemImage: "ladybug")
+                        Spacer()
+                        Image(systemName: "arrow.up.right.square")
+                            .foregroundStyle(.secondary)
+                    }
                 }
+                .accessibilityHint("Opens GitHub to report an issue")
             }
-            .accessibilityHint("Opens GitHub to report an issue")
 
-            Link(destination: URL(string: AppURLs.gitHubDiscussions)!) {
-                HStack {
-                    Label("Feedback & Questions", systemImage: "bubble.left.and.bubble.right")
-                    Spacer()
-                    Image(systemName: "arrow.up.right.square")
-                        .foregroundStyle(.secondary)
+            if let discussionsURL = AppURLs.gitHubDiscussions {
+                Link(destination: discussionsURL) {
+                    HStack {
+                        Label("Feedback & Questions", systemImage: "bubble.left.and.bubble.right")
+                        Spacer()
+                        Image(systemName: "arrow.up.right.square")
+                            .foregroundStyle(.secondary)
+                    }
                 }
+                .accessibilityHint("Opens GitHub discussions for feedback and questions")
             }
-            .accessibilityHint("Opens GitHub discussions for feedback and questions")
         }
     }
 }

@@ -1,5 +1,8 @@
 import Foundation
 import SwiftData
+import OSLog
+
+private let logger = Logger(subsystem: "com.amseval", category: "Evaluation")
 
 /// A single AMS evaluation record
 @Model
@@ -36,31 +39,63 @@ final class Evaluation {
     /// Location and altitude data
     var location: LocationData? {
         get {
-            guard let data = locationData else { return nil }
-            return try? JSONDecoder().decode(LocationData.self, from: data)
+            guard let data = locationData, !data.isEmpty else { return nil }
+            do {
+                return try JSONDecoder().decode(LocationData.self, from: data)
+            } catch {
+                logger.error("Failed to decode LocationData: \(error.localizedDescription)")
+                return nil
+            }
         }
         set {
-            locationData = try? JSONEncoder().encode(newValue)
+            do {
+                locationData = try JSONEncoder().encode(newValue)
+            } catch {
+                logger.error("Failed to encode LocationData: \(error.localizedDescription)")
+                locationData = nil
+            }
         }
     }
 
     /// Vital signs (SpO2, heart rate)
     var vitals: Vitals {
         get {
-            (try? JSONDecoder().decode(Vitals.self, from: vitalsData)) ?? Vitals()
+            guard !vitalsData.isEmpty else { return Vitals() }
+            do {
+                return try JSONDecoder().decode(Vitals.self, from: vitalsData)
+            } catch {
+                logger.error("Failed to decode Vitals: \(error.localizedDescription)")
+                return Vitals()
+            }
         }
         set {
-            vitalsData = (try? JSONEncoder().encode(newValue)) ?? Data()
+            do {
+                vitalsData = try JSONEncoder().encode(newValue)
+            } catch {
+                logger.error("Failed to encode Vitals: \(error.localizedDescription)")
+                vitalsData = Data()
+            }
         }
     }
 
     /// Lake Louise Score assessment
     var lakeLouiseScore: LakeLouiseScore {
         get {
-            (try? JSONDecoder().decode(LakeLouiseScore.self, from: lakeLouiseScoreData)) ?? LakeLouiseScore()
+            guard !lakeLouiseScoreData.isEmpty else { return LakeLouiseScore() }
+            do {
+                return try JSONDecoder().decode(LakeLouiseScore.self, from: lakeLouiseScoreData)
+            } catch {
+                logger.error("Failed to decode LakeLouiseScore: \(error.localizedDescription)")
+                return LakeLouiseScore()
+            }
         }
         set {
-            lakeLouiseScoreData = (try? JSONEncoder().encode(newValue)) ?? Data()
+            do {
+                lakeLouiseScoreData = try JSONEncoder().encode(newValue)
+            } catch {
+                logger.error("Failed to encode LakeLouiseScore: \(error.localizedDescription)")
+                lakeLouiseScoreData = Data()
+            }
         }
     }
 

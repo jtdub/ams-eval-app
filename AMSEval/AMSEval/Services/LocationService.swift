@@ -121,18 +121,22 @@ final class LocationService: NSObject, @unchecked Sendable {
                 }
             }
 
-            // Task 2: Timeout
+            // Task 2: Timeout - throws if location doesn't arrive in time
             group.addTask {
                 try await Task.sleep(for: .seconds(self.locationTimeout))
                 throw LocationError.timeout
             }
 
-            // Return first successful result or throw first error
+            // Wait for first result. This will either:
+            // 1. Return location if it arrives before timeout
+            // 2. Throw LocationError.timeout if timeout fires first
+            // 3. Throw LocationError.locationUnavailable if location fails
+            // The losing task is cancelled via group.cancelAll()
             guard let result = try await group.next() else {
                 throw LocationError.timeout
             }
 
-            // Cancel remaining tasks
+            // Cancel the remaining task (either timeout or location request)
             group.cancelAll()
 
             return result
@@ -154,16 +158,22 @@ extension LocationService: CLLocationManagerDelegate {
         Task { @MainActor in
             guard let location = locations.last else { return }
             self.currentLocation = location
-            self.locationContinuation?.resume(returning: location)
-            self.locationContinuation = nil
+            // Clear continuation first to prevent double-resume if delegate fires multiple times
+            if let continuation = self.locationContinuation {
+                self.locationContinuation = nil
+                continuation.resume(returning: location)
+            }
         }
     }
 
     nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
         Task { @MainActor in
             self.lastError = error
-            self.locationContinuation?.resume(throwing: LocationError.locationUnavailable(error))
-            self.locationContinuation = nil
+            // Clear continuation first to prevent double-resume if delegate fires multiple times
+            if let continuation = self.locationContinuation {
+                self.locationContinuation = nil
+                continuation.resume(throwing: LocationError.locationUnavailable(error))
+            }
         }
     }
 
