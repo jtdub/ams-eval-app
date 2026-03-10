@@ -47,13 +47,7 @@ final class AltitudeManager: @unchecked Sendable {
     /// Formatted altitude string
     var formattedAltitude: String? {
         guard let altitude = currentAltitude else { return nil }
-        let formatter = NumberFormatter()
-        formatter.numberStyle = .decimal
-        formatter.maximumFractionDigits = 0
-        if let formatted = formatter.string(from: NSNumber(value: altitude)) {
-            return "\(formatted) m"
-        }
-        return "\(Int(altitude)) m"
+        return AltitudeFormatter.formatWithSpace(altitude)
     }
 
     /// Formatted coordinates string

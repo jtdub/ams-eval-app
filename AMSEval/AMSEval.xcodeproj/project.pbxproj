@@ -12,6 +12,8 @@
 		76D0A9BAD9BF93C1DD98553D /* SchemaVersions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AEF7155848F3E90464C75B3 /* SchemaVersions.swift */; };
 		A10000010000000000000001 /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000020000000000000001 /* AppColors.swift */; };
 		A10000010000000000000002 /* AccessibilityHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000020000000000000002 /* AccessibilityHelpers.swift */; };
+		C20000010000000000000001 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000020000000000000001 /* Constants.swift */; };
+		C20000010000000000000002 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000020000000000000002 /* Formatters.swift */; };
 		A10000010000000000000003 /* CloudSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000020000000000000003 /* CloudSyncService.swift */; };
 		B10000010000000000000001 /* ErrorStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000001 /* ErrorStateView.swift */; };
 		B10000010000000000000002 /* LaunchScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000002 /* LaunchScreen.swift */; };
@@ -42,6 +44,7 @@
 		E00000010000000000000024 /* MedicationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000024 /* MedicationsView.swift */; };
 		E00000010000000000000025 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000025 /* SettingsView.swift */; };
 		E00000010000000000000026 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000026 /* Assets.xcassets */; };
+		L10N00010000000000000001 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = L10N00020000000000000001 /* Localizable.xcstrings */; };
 		E00000010000000000000027 /* EditEvaluationSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000028 /* EditEvaluationSheet.swift */; };
 		E00000010000000000000028 /* EvaluationStepViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000029 /* EvaluationStepViews.swift */; };
 		E00000010000000000000030 /* LakeLouiseScoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000020000000000000030 /* LakeLouiseScoreTests.swift */; };
@@ -86,6 +89,8 @@
 		89DBEE32810D7A4A3CE9246E /* PDFGenerator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PDFGenerator.swift; path = AMSEval/Services/PDFGenerator.swift; sourceTree = SOURCE_ROOT; };
 		A10000020000000000000001 /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColors.swift; sourceTree = "<group>"; };
 		A10000020000000000000002 /* AccessibilityHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityHelpers.swift; sourceTree = "<group>"; };
+		C20000020000000000000001 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		C20000020000000000000002 /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
 		A10000020000000000000003 /* CloudSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSyncService.swift; sourceTree = "<group>"; };
 		B10000020000000000000001 /* ErrorStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorStateView.swift; sourceTree = "<group>"; };
 		B10000020000000000000002 /* LaunchScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchScreen.swift; sourceTree = "<group>"; };
@@ -116,6 +121,7 @@
 		E00000020000000000000024 /* MedicationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationsView.swift; sourceTree = "<group>"; };
 		E00000020000000000000025 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		E00000020000000000000026 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		L10N00020000000000000001 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		E00000020000000000000027 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		E00000020000000000000028 /* EditEvaluationSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditEvaluationSheet.swift; sourceTree = "<group>"; };
 		E00000020000000000000029 /* EvaluationStepViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvaluationStepViews.swift; sourceTree = "<group>"; };
@@ -186,6 +192,7 @@
 				E00000050000000000000015 /* Resources */,
 				E00000020000000000000027 /* Info.plist */,
 				C10000020000000000000001 /* AMSEval.entitlements */,
+				L10N00020000000000000001 /* Localizable.xcstrings */,
 			);
 			path = AMSEval;
 			sourceTree = "<group>";
@@ -313,6 +320,8 @@
 			children = (
 				A10000020000000000000001 /* AppColors.swift */,
 				A10000020000000000000002 /* AccessibilityHelpers.swift */,
+				C20000020000000000000001 /* Constants.swift */,
+				C20000020000000000000002 /* Formatters.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -433,6 +442,9 @@
 			knownRegions = (
 				en,
 				Base,
+				es,
+				fr,
+				de,
 			);
 			mainGroup = E00000050000000000000001;
 			productRefGroup = E00000050000000000000003 /* Products */;
@@ -452,6 +464,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E00000010000000000000026 /* Assets.xcassets in Resources */,
+				L10N00010000000000000001 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -504,6 +517,8 @@
 				A10000010000000000000003 /* CloudSyncService.swift in Sources */,
 				B10000010000000000000001 /* ErrorStateView.swift in Sources */,
 				B10000010000000000000002 /* LaunchScreen.swift in Sources */,
+				C20000010000000000000001 /* Constants.swift in Sources */,
+				C20000010000000000000002 /* Formatters.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

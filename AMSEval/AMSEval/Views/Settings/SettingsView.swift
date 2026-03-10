@@ -3,7 +3,8 @@ import SwiftUI
 // MARK: - App Configuration URLs
 private enum AppURLs {
     static let gitHubIssues = URL(string: "https://github.com/jtdub/ams-eval-feedback/issues")
-    static let gitHubDiscussions = URL(string: "https://github.com/jtdub/ams-eval-feedback/discussions")
+    static let gitHubFeedback = URL(string: "https://github.com/jtdub/ams-eval-feedback")
+    static let privacyPolicy = URL(string: "https://www.jtdub.com/apps/privacy/ams-eval/")
 }
 
 /// Settings view
@@ -18,21 +19,23 @@ struct SettingsView: View {
         return "\(version) (\(build))"
     }
 
-    /// Check if altitude calibration is set
-    private var calibrationStatus: String {
+    /// Whether altitude calibration has been set
+    private var isCalibrated: Bool {
         let offset = UserDefaults.standard.double(forKey: "altitudeCalibrationOffset")
         let date = UserDefaults.standard.object(forKey: "lastCalibrationDate") as? Date
-        if offset != 0 || date != nil {
-            return "Calibrated"
-        }
-        return "Default"
+        return offset != 0 || date != nil
+    }
+
+    /// Check if altitude calibration is set
+    private var calibrationStatus: String {
+        isCalibrated ? String(localized: "Calibrated") : String(localized: "Default")
     }
 
     /// Calibration offset for display
     private var calibrationOffset: String {
         let offset = UserDefaults.standard.double(forKey: "altitudeCalibrationOffset")
         if offset == 0 {
-            return "No offset"
+            return String(localized: "No offset")
         }
         return String(format: "%+.0f m", offset)
     }
@@ -114,7 +117,7 @@ struct SettingsView: View {
                     VStack(alignment: .trailing, spacing: 2) {
                         Text(calibrationStatus)
                             .foregroundStyle(.secondary)
-                        if calibrationStatus == "Calibrated" {
+                        if isCalibrated {
                             Text(calibrationOffset)
                                 .font(.caption)
                                 .foregroundStyle(.tertiary)
@@ -158,12 +161,17 @@ struct SettingsView: View {
             }
             .accessibilityHint("View important medical disclaimer information")
 
-            NavigationLink {
-                PrivacyPolicyView()
-            } label: {
-                Label("Privacy Policy", systemImage: "hand.raised")
+            if let privacyURL = AppURLs.privacyPolicy {
+                Link(destination: privacyURL) {
+                    HStack {
+                        Label("Privacy Policy", systemImage: "hand.raised")
+                        Spacer()
+                        Image(systemName: "arrow.up.right.square")
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .accessibilityHint("Opens privacy policy in browser")
             }
-            .accessibilityHint("View privacy policy")
         }
     }
 
@@ -184,8 +192,8 @@ struct SettingsView: View {
                 .accessibilityHint("Opens GitHub to report an issue")
             }
 
-            if let discussionsURL = AppURLs.gitHubDiscussions {
-                Link(destination: discussionsURL) {
+            if let feedbackURL = AppURLs.gitHubFeedback {
+                Link(destination: feedbackURL) {
                     HStack {
                         Label("Feedback & Questions", systemImage: "bubble.left.and.bubble.right")
                         Spacer()
@@ -193,7 +201,7 @@ struct SettingsView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
-                .accessibilityHint("Opens GitHub discussions for feedback and questions")
+                .accessibilityHint("Opens GitHub page for feedback and questions")
             }
         }
     }
@@ -276,81 +284,6 @@ private struct DisclaimerPoint: View {
         HStack(alignment: .top, spacing: 8) {
             Image(systemName: "exclamationmark.circle.fill")
                 .foregroundStyle(.orange)
-                .font(.caption)
-            Text(text)
-                .font(.subheadline)
-        }
-        .accessibilityElement(children: .combine)
-    }
-}
-
-private struct PrivacyPolicyView: View {
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("Privacy Policy")
-                    .font(.headline)
-
-                Text("Last updated: February 2026")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-
-                Text("Data Collection")
-                    .font(.headline)
-                    .padding(.top)
-
-                Text("AMS Eval does not collect, transmit, or share any personal data with the developer or any third parties. All data you enter in this app remains entirely on your device and under your control.")
-
-                Text("Your Data Ownership")
-                    .font(.headline)
-                    .padding(.top)
-
-                Text("You own all data that you create within this app. This includes:")
-
-                VStack(alignment: .leading, spacing: 8) {
-                    PrivacyPoint("Person profiles and notes")
-                    PrivacyPoint("Evaluation records and scores")
-                    PrivacyPoint("Vital signs measurements")
-                    PrivacyPoint("Location and altitude data")
-                }
-
-                Text("iCloud Sync")
-                    .font(.headline)
-                    .padding(.top)
-
-                Text("If you enable iCloud sync, your data is stored in your personal iCloud account. This data is encrypted and managed by Apple according to their privacy policies. The developer has no access to your iCloud data.")
-
-                Text("Analytics")
-                    .font(.headline)
-                    .padding(.top)
-
-                Text("This app does not use any analytics, tracking, or advertising services. We do not collect usage statistics or crash reports.")
-
-                Text("Contact")
-                    .font(.headline)
-                    .padding(.top)
-
-                Text("If you have questions about this privacy policy, please visit our GitHub Discussions page through the Support section in Settings.")
-                    .font(.subheadline)
-            }
-            .padding()
-        }
-        .navigationTitle("Privacy Policy")
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
-private struct PrivacyPoint: View {
-    let text: String
-
-    init(_ text: String) {
-        self.text = text
-    }
-
-    var body: some View {
-        HStack(alignment: .top, spacing: 8) {
-            Image(systemName: "checkmark.circle.fill")
-                .foregroundStyle(.green)
                 .font(.caption)
             Text(text)
                 .font(.subheadline)

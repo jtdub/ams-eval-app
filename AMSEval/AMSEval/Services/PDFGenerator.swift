@@ -96,9 +96,7 @@ final class PDFGenerator {
     ///   - date: The generation date
     /// - Returns: Filename string
     static func generateFilename(for person: String, date: Date = Date()) -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd"
-        let dateString = formatter.string(from: date)
+        let dateString = DateFormatters.fileDate.string(from: date)
         let sanitizedName = person.replacingOccurrences(of: " ", with: "_")
             .replacingOccurrences(of: "/", with: "-")
         return "AMS_Report_\(sanitizedName)_\(dateString).pdf"
@@ -143,10 +141,7 @@ final class PDFGenerator {
             .font: PDFFonts.body,
             .foregroundColor: UIColor.darkGray
         ]
-        let formatter = DateFormatter()
-        formatter.dateStyle = .long
-        formatter.timeStyle = .short
-        let generatedDate = "Generated: \(formatter.string(from: Date()))"
+        let generatedDate = "Generated: \(DateFormatters.longDateTime.string(from: Date()))"
         generatedDate.draw(at: CGPoint(x: PDFLayout.margin, y: currentY), withAttributes: infoAttributes)
 
         let countText = "Total Evaluations: \(evaluationCount)"
@@ -183,9 +178,7 @@ final class PDFGenerator {
         // Monitoring period
         if let firstDate = evaluations.last?.timestamp,
            let lastDate = evaluations.first?.timestamp {
-            let formatter = DateFormatter()
-            formatter.dateStyle = .medium
-            let periodText = "Monitoring Period: \(formatter.string(from: firstDate)) - \(formatter.string(from: lastDate))"
+            let periodText = "Monitoring Period: \(DateFormatters.mediumDate.string(from: firstDate)) - \(DateFormatters.mediumDate.string(from: lastDate))"
             periodText.draw(at: CGPoint(x: PDFLayout.margin, y: currentY), withAttributes: bodyAttributes)
             currentY += 18
         }
@@ -249,10 +242,7 @@ final class PDFGenerator {
             .font: PDFFonts.bodyBold,
             .foregroundColor: PDFColors.headerBlue
         ]
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateStyle = .medium
-        dateFormatter.timeStyle = .short
-        let headerText = "#\(index) - \(dateFormatter.string(from: evaluation.timestamp))"
+        let headerText = "#\(index) - \(DateFormatters.mediumDateTime.string(from: evaluation.timestamp))"
         headerText.draw(at: CGPoint(x: PDFLayout.margin, y: currentY), withAttributes: headerAttributes)
         drawSeverityBadge(evaluation.severity)
         currentY += 24
