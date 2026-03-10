@@ -1,0 +1,112 @@
+# App Store Connect Metadata
+# AMS Eval - Acute Mountain Sickness Evaluation App
+
+app_name: "AMS Eval"
+subtitle: "Lake Louise Score Tracker"
+bundle_id: "com.jtdub.amsevalapp"
+
+# Primary language
+primary_locale: "en-US"
+
+# Category
+primary_category: "Medical"
+secondary_category: "Health & Fitness"
+
+# Age Rating
+age_rating: "4+"
+
+# Pricing
+price_tier: 0  # Free
+
+# App Description (max 4000 characters)
+description: |
+  Monitor Acute Mountain Sickness (AMS) in the field with the Lake Louise Score system.
+
+  AMS Eval helps mountaineers, trekkers, expedition leaders, and medical professionals assess and track altitude sickness symptoms using the internationally recognized Lake Louise Scoring system (2018 Consensus).
+
+  FEATURES:
+  • Lake Louise Score assessment with guided, step-by-step questions
+  • Track SpO2 and heart rate readings alongside AMS evaluations
+  • Monitor multiple people on your expedition
+  • Automatic GPS and barometric altitude detection
+  • Works completely offline — sync when connected via iCloud
+  • Export detailed PDF reports via Messages, Mail, AirDrop, or Files
+  • Built-in educational reference content for altitude sickness
+  • Severity classification: Mild, Moderate, and Severe AMS
+  • Dark mode support and full accessibility
+
+  DESIGNED FOR THE FIELD:
+  AMS Eval is built to work in remote, high-altitude environments where internet connectivity is unavailable. All data is stored locally on your device and syncs automatically via iCloud when a connection becomes available.
+
+  WHO IS IT FOR:
+  • Mountaineers and high-altitude trekkers
+  • Expedition leaders and guides
+  • Wilderness medicine practitioners
+  • Search and rescue teams
+  • Medical professionals working at altitude
+  • Anyone ascending to high altitude
+
+  MEDICAL REFERENCE:
+  Based on the 2018 Lake Louise Consensus for AMS diagnosis. Includes built-in reference material about altitude sickness symptoms, prevention strategies, and treatment guidelines.
+
+  IMPORTANT: This app is for informational and tracking purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of a qualified medical professional for serious symptoms.
+
+# Promotional Text (max 170 characters, can be updated without new build)
+promotional_text: "Track altitude sickness symptoms with the Lake Louise Score. Built for mountaineers, guides, and medical professionals working at high altitude."
+
+# Keywords (max 100 characters total, comma-separated)
+keywords: "altitude sickness,AMS,Lake Louise Score,mountain,trekking,expedition,SpO2,high altitude,acclimatization"
+
+# What's New (for first release)
+release_notes: |
+  Initial release of AMS Eval.
+
+  • Lake Louise Score assessment with guided questions
+  • SpO2 and heart rate tracking
+  • GPS and barometric altitude detection
+  • Multi-person monitoring
+  • Offline-first with iCloud sync
+  • PDF report export
+  • Educational reference content
+  • Localized in English, Spanish, French, and German
+
+# URLs
+privacy_policy_url: "https://www.jtdub.com/apps/privacy/ams-eval/"
+support_url: "https://github.com/jtdub/ams-eval-feedback"
+
+# Copyright
+copyright: "2026 James Williams"
+
+# Availability
+available_territories: "All"
+
+# Supported Languages
+supported_languages:
+  - "en"
+  - "es"
+  - "fr"
+  - "de"
+
+# Screenshots
+# Located in screenshots/ directory, organized by device size
+screenshots:
+  iphone_6_9_inch:
+    path: "screenshots/6.9-inch_1320x2868/"
+    resolution: "1320x2868"
+    device: "iPhone 16 Pro Max"
+  iphone_6_7_inch:
+    path: "screenshots/6.7-inch_1290x2796/"
+    resolution: "1290x2796"
+    device: "iPhone 15 Pro Max"
+  iphone_6_5_inch:
+    path: "screenshots/6.5-inch_1284x2778/"
+    resolution: "1284x2778"
+    device: "iPhone 14 Plus"
+  iphone_5_5_inch:
+    path: "screenshots/5.5-inch_1242x2208/"
+    resolution: "1242x2208"
+    device: "iPhone 8 Plus"
+  ipad_13_inch:
+    path: "screenshots/ipad-13-inch_2048x2732/"
+    resolution: "2048x2732"
+    device: "iPad Pro 12.9-inch"
