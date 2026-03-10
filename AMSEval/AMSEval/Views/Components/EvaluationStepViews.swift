@@ -291,13 +291,13 @@ struct VitalsStepView: View {
         }
 
         guard let intValue = Int(value) else {
-            spo2Error = "Enter a valid number"
+            spo2Error = String(localized: "Enter a valid number")
             spo2 = nil
             return
         }
 
         if intValue < 0 || intValue > 100 {
-            spo2Error = "Must be between 0 and 100"
+            spo2Error = String(localized: "Must be between 0 and 100")
             spo2 = nil
         } else {
             spo2Error = nil
@@ -313,13 +313,13 @@ struct VitalsStepView: View {
         }
 
         guard let intValue = Int(value) else {
-            heartRateError = "Enter a valid number"
+            heartRateError = String(localized: "Enter a valid number")
             heartRate = nil
             return
         }
 
         if intValue < 30 || intValue > 250 {
-            heartRateError = "Must be between 30 and 250"
+            heartRateError = String(localized: "Must be between 30 and 250")
             heartRate = nil
         } else {
             heartRateError = nil

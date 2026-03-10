@@ -140,24 +140,17 @@ extension Evaluation {
 
     /// Formatted timestamp
     var formattedTimestamp: String {
-        let formatter = DateFormatter()
-        formatter.dateStyle = .medium
-        formatter.timeStyle = .short
-        return formatter.string(from: timestamp)
+        DateFormatters.mediumDateTime.string(from: timestamp)
     }
 
     /// Short formatted date
     var formattedDate: String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "MMM d, yyyy"
-        return formatter.string(from: timestamp)
+        DateFormatters.shortDate.string(from: timestamp)
     }
 
     /// Formatted time only
     var formattedTime: String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "HH:mm"
-        return formatter.string(from: timestamp)
+        DateFormatters.time.string(from: timestamp)
     }
 }
 

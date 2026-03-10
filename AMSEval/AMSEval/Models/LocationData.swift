@@ -61,13 +61,7 @@ struct LocationData: Codable, Equatable {
     /// Formatted altitude string
     var formattedAltitude: String? {
         guard let altitude = altitude else { return nil }
-        let formatter = NumberFormatter()
-        formatter.numberStyle = .decimal
-        formatter.maximumFractionDigits = 0
-        if let formatted = formatter.string(from: NSNumber(value: altitude)) {
-            return "\(formatted)m"
-        }
-        return "\(Int(altitude))m"
+        return AltitudeFormatter.format(altitude)
     }
 
     /// Formatted coordinates string
@@ -85,20 +79,19 @@ struct LocationData: Codable, Equatable {
 
 extension LocationData {
     /// Standard sea level pressure in hPa
-    static let standardSeaLevelPressure: Double = 1013.25
+    static let standardSeaLevelPressure: Double = BarometricConstants.standardSeaLevelPressure
 
     /// Calculate altitude from barometric pressure using the barometric formula
     /// h = 44330 × (1 - (P/P₀)^0.1903)
     static func calculateAltitude(fromPressure pressure: Double, seaLevelPressure: Double = standardSeaLevelPressure) -> Double {
         let ratio = pressure / seaLevelPressure
-        let exponent = 0.1903
-        return 44330.0 * (1.0 - pow(ratio, exponent))
+        return BarometricConstants.altitudeCoefficient * (1.0 - pow(ratio, BarometricConstants.pressureExponent))
     }
 
     /// Calculate expected pressure at a given altitude
     static func calculatePressure(atAltitude altitude: Double, seaLevelPressure: Double = standardSeaLevelPressure) -> Double {
-        let ratio = 1.0 - (altitude / 44330.0)
-        let exponent = 1.0 / 0.1903
+        let ratio = 1.0 - (altitude / BarometricConstants.altitudeCoefficient)
+        let exponent = 1.0 / BarometricConstants.pressureExponent
         return seaLevelPressure * pow(ratio, exponent)
     }
 }

@@ -114,31 +114,39 @@ struct LakeLouiseScore: Codable, Equatable {
 // MARK: - Score Descriptions
 
 extension LakeLouiseScore {
-    static let headacheDescriptions = [
-        0: "No headache",
-        1: "Mild headache",
-        2: "Moderate headache",
-        3: "Severe headache, incapacitating"
-    ]
+    static var headacheDescriptions: [Int: String] {
+        [
+            0: String(localized: "No headache"),
+            1: String(localized: "Mild headache"),
+            2: String(localized: "Moderate headache"),
+            3: String(localized: "Severe headache, incapacitating")
+        ]
+    }
 
-    static let gastrointestinalDescriptions = [
-        0: "No GI symptoms",
-        1: "Poor appetite or mild nausea",
-        2: "Moderate nausea or vomiting",
-        3: "Severe nausea and vomiting, incapacitating"
-    ]
+    static var gastrointestinalDescriptions: [Int: String] {
+        [
+            0: String(localized: "No GI symptoms"),
+            1: String(localized: "Poor appetite or mild nausea"),
+            2: String(localized: "Moderate nausea or vomiting"),
+            3: String(localized: "Severe nausea and vomiting, incapacitating")
+        ]
+    }
 
-    static let fatigueDescriptions = [
-        0: "Not tired or weak",
-        1: "Mild fatigue/weakness",
-        2: "Moderate fatigue/weakness",
-        3: "Severe fatigue/weakness, incapacitating"
-    ]
+    static var fatigueDescriptions: [Int: String] {
+        [
+            0: String(localized: "Not tired or weak"),
+            1: String(localized: "Mild fatigue/weakness"),
+            2: String(localized: "Moderate fatigue/weakness"),
+            3: String(localized: "Severe fatigue/weakness, incapacitating")
+        ]
+    }
 
-    static let dizzinessDescriptions = [
-        0: "No dizziness",
-        1: "Mild dizziness",
-        2: "Moderate dizziness",
-        3: "Severe dizziness, incapacitating"
-    ]
+    static var dizzinessDescriptions: [Int: String] {
+        [
+            0: String(localized: "No dizziness"),
+            1: String(localized: "Mild dizziness"),
+            2: String(localized: "Moderate dizziness"),
+            3: String(localized: "Severe dizziness, incapacitating")
+        ]
+    }
 }

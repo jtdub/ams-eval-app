@@ -78,7 +78,7 @@ final class LocationService: NSObject, @unchecked Sendable {
     private var locationContinuation: CheckedContinuation<CLLocation, Error>?
 
     /// Timeout duration for location requests in seconds
-    private let locationTimeout: TimeInterval = 30
+    private let locationTimeout: TimeInterval = Timeouts.locationRequest
 
     // MARK: - Initialization
 

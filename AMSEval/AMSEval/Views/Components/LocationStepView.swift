@@ -102,7 +102,7 @@ struct LocationStepView: View {
             }
 
             if let altitude = Int(manualAltitude), altitude > 0 {
-                Text("≈ \(Int(Double(altitude) * 3.28084)) feet")
+                Text("≈ \(Int(Double(altitude) * UnitConversion.metersToFeet)) feet")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

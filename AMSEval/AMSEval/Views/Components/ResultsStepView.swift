@@ -50,16 +50,16 @@ struct ResultsStepView: View {
                 LocationAltitudeRow(altitude: altitude, source: location.altitudeSource)
             }
             if let coords = location.formattedCoordinates {
-                LocationInfoRow(icon: "location.fill", label: "Coordinates",
+                LocationInfoRow(icon: "location.fill", label: String(localized: "Coordinates"),
                                 value: coords, accessibilityLabel: "Coordinates: \(coords)")
             }
             if let name = location.locationName, !name.isEmpty {
-                LocationInfoRow(icon: "mappin", label: "Location",
+                LocationInfoRow(icon: "mappin", label: String(localized: "Location"),
                                 value: name, accessibilityLabel: "Location name: \(name)")
             }
             if let pressure = location.barometricPressure {
                 LocationInfoRow(
-                    icon: "barometer", label: "Pressure",
+                    icon: "barometer", label: String(localized: "Pressure"),
                     value: String(format: "%.1f hPa", pressure),
                     accessibilityLabel: "Barometric pressure: \(String(format: "%.1f", pressure)) hectopascals"
                 )
@@ -109,23 +109,23 @@ struct ResultsStepView: View {
                 .font(.headline)
 
             ScoreBreakdownRow(
-                title: "Headache",
+                title: String(localized: "Headache"),
                 score: score.headache,
                 description: LakeLouiseScore.headacheDescriptions[score.headache],
                 isRequired: true
             )
             ScoreBreakdownRow(
-                title: "GI Symptoms",
+                title: String(localized: "GI Symptoms"),
                 score: score.gastrointestinal,
                 description: LakeLouiseScore.gastrointestinalDescriptions[score.gastrointestinal]
             )
             ScoreBreakdownRow(
-                title: "Fatigue",
+                title: String(localized: "Fatigue"),
                 score: score.fatigue,
                 description: LakeLouiseScore.fatigueDescriptions[score.fatigue]
             )
             ScoreBreakdownRow(
-                title: "Dizziness",
+                title: String(localized: "Dizziness"),
                 score: score.dizziness,
                 description: LakeLouiseScore.dizzinessDescriptions[score.dizziness]
             )
@@ -209,30 +209,30 @@ struct ResultsStepView: View {
         switch score.severity {
         case .none:
             return [
-                "Continue normal activities",
-                "Stay well hydrated (3-4L/day)",
-                "Monitor for any symptom changes"
+                String(localized: "Continue normal activities"),
+                String(localized: "Stay well hydrated (3-4L/day)"),
+                String(localized: "Monitor for any symptom changes")
             ]
         case .mild:
             return [
-                "Do not ascend further",
-                "Rest at current altitude",
-                "Hydrate well and use mild analgesics if needed",
-                "Reassess every 4-6 hours"
+                String(localized: "Do not ascend further"),
+                String(localized: "Rest at current altitude"),
+                String(localized: "Hydrate well and use mild analgesics if needed"),
+                String(localized: "Reassess every 4-6 hours")
             ]
         case .moderate:
             return [
-                "Stop all ascent immediately",
-                "Consider descent (300-1000m)",
-                "Use supplemental oxygen if available",
-                "Descend if no improvement in 24 hours"
+                String(localized: "Stop all ascent immediately"),
+                String(localized: "Consider descent (300-1000m)"),
+                String(localized: "Use supplemental oxygen if available"),
+                String(localized: "Descend if no improvement in 24 hours")
             ]
         case .severe:
             return [
-                "IMMEDIATE DESCENT REQUIRED",
-                "Descend minimum 500-1000m",
-                "Use supplemental oxygen if available",
-                "This is a medical emergency"
+                String(localized: "IMMEDIATE DESCENT REQUIRED"),
+                String(localized: "Descend minimum 500-1000m"),
+                String(localized: "Use supplemental oxygen if available"),
+                String(localized: "This is a medical emergency")
             ]
         }
     }

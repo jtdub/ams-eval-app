@@ -63,10 +63,7 @@ final class CloudSyncService {
             let hours = Int(interval / 3600)
             return "\(hours) hour\(hours == 1 ? "" : "s") ago"
         } else {
-            let formatter = DateFormatter()
-            formatter.dateStyle = .short
-            formatter.timeStyle = .short
-            return formatter.string(from: date)
+            return DateFormatters.shortDateTime.string(from: date)
         }
     }
 
